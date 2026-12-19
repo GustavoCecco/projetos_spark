@@ -174,7 +174,11 @@ class ColumnProfile:
     def spark_type(self) -> str:
         t = self.inferred_type
         if t == "decimal":
-            return "DecimalType(18,2)" if self.max_scale <= 2 else f"DecimalType(18,{min(self.max_scale, 6)})"
+            return (
+                "DecimalType(18,2)"
+                if self.max_scale <= 2
+                else f"DecimalType(18,{min(self.max_scale, 6)})"
+            )
         return {
             "boolean": "BooleanType()",
             "integer": "LongType()" if self.postgres_type == "BIGINT" else "IntegerType()",
@@ -202,7 +206,9 @@ class ColumnProfile:
             "samples": self.samples,
             "low_cardinality_values": (
                 sorted(self.distinct)
-                if t in {"string", "boolean"} and self.distinct_count is not None and self.distinct_count <= 12
+                if t in {"string", "boolean"}
+                and self.distinct_count is not None
+                and self.distinct_count <= 12
                 else None
             ),
             "whitespace_issues": self.has_leading_trailing_ws,
@@ -391,9 +397,7 @@ def profile_csv(
 def detect_fks(tables: list[TableProfile], id_values: dict[str, dict[str, set[str]]]) -> None:
     """A column X_id in table A references table B if B has X_id as a single-column PK
     and every value of A.X_id exists in B.X_id."""
-    owners = {
-        pk: t.table for t in tables for pk in t.pk_candidates if pk.lower().endswith("_id")
-    }
+    owners = {pk: t.table for t in tables for pk in t.pk_candidates if pk.lower().endswith("_id")}
     for t in tables:
         for col, values in id_values[t.table].items():
             owner = owners.get(col)
@@ -469,8 +473,12 @@ def render_markdown(tables: list[TableProfile], raw_dir: Path) -> str:
         if t.fk_candidates:
             out += ["", "**FK candidates:**", ""]
             for fk in t.fk_candidates:
-                status = "✅ 0 orphans" if fk["orphan_distinct_values"] == 0 else (
-                    f"⚠️ {fk['orphan_distinct_values']} orphan values e.g. {fk['orphan_examples']}"
+                status = (
+                    "✅ 0 orphans"
+                    if fk["orphan_distinct_values"] == 0
+                    else (
+                        f"⚠️ {fk['orphan_distinct_values']} orphan values e.g. {fk['orphan_examples']}"
+                    )
                 )
                 out.append(f"- `{fk['column']}` → `{fk['references']}` ({status})")
     out.append("")
@@ -478,7 +486,9 @@ def render_markdown(tables: list[TableProfile], raw_dir: Path) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--quiet", action="store_true", help="Do not print the report to stdout")

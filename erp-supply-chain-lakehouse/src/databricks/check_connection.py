@@ -62,7 +62,10 @@ def main() -> int:
     check(f"catalog {catalog}", lambda: w.catalogs.get(catalog))
     for schema in (landing, "bronze", "silver", "gold"):
         check(f"schema  {catalog}.{schema}", lambda s=schema: w.schemas.get(f"{catalog}.{s}"))
-    check(f"volume  {catalog}.{landing}.{volume}", lambda: w.volumes.read(f"{catalog}.{landing}.{volume}"))
+    check(
+        f"volume  {catalog}.{landing}.{volume}",
+        lambda: w.volumes.read(f"{catalog}.{landing}.{volume}"),
+    )
 
     probe = f"/Volumes/{catalog}/{landing}/{volume}/_healthcheck/probe.txt"
     payload = f"healthcheck {datetime.now(UTC).isoformat()}".encode()

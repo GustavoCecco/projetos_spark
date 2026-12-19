@@ -8,7 +8,7 @@ Projeto de portfólio de **Engenharia de Dados** que simula, dia a dia, a opera�
 | `databricks` | Airflow local envia os lotes diários para um **Unity Catalog Volume** e dispara **Jobs Serverless** no Databricks Free Edition | Demonstração "cloud" com tabelas UC e dashboard Databricks SQL |
 
 > [!NOTE]
-> **Status atual: Phase 1 concluída** (fundação + inspeção dos dados). As fases seguintes estão descritas em [SPEC.MD](SPEC.MD#7-phased-implementation-plan-execute-one-phase-at-a-time).
+> **Status atual: Phase 2 concluída** (fundação + inspeção + replay diário do ERP + extração incremental para Landing Parquet + upload para UC Volume). As fases seguintes estão descritas em [SPEC.MD](SPEC.MD#7-phased-implementation-plan-execute-one-phase-at-a-time).
 
 ---
 
@@ -87,8 +87,8 @@ Todas as decisões estão registradas no [Decision Log do SPEC](SPEC.MD#8-decisi
 | Fase | Escopo | Status |
 |---|---|---|
 | 1 | Fundação (pyproject, Docker Compose, Makefile, `.env`) + inspeção dos CSVs + DDL do ERP | ✅ Concluída |
-| 2 | Replay diário do ERP (com caos), extração para landing, upload para UC Volume | ⏳ Próxima |
-| 3 | Bronze/Silver/Gold em PySpark + motor de DQ + SCD2 (local) | ⏳ |
+| 2 | Replay diário do ERP (com caos), extração para landing, upload para UC Volume | ✅ Concluída |
+| 3 | Bronze/Silver/Gold em PySpark + motor de DQ + SCD2 (local) | ⏳ Próxima |
 | 4 | Testes (pytest/chispa), CI GitHub Actions, DAG Airflow completa | ⏳ |
 | 5 | Integração Databricks (Job Serverless, dashboard) + documentação final | ⏳ |
 
@@ -100,18 +100,26 @@ erp-supply-chain-lakehouse/
 ├── README.md
 ├── pyproject.toml                  # Dependências + config ruff/pytest
 ├── .env.example                    # Template de variáveis (copiar para .env)
-├── Makefile                        # Atalhos (opcional, ver seção 9)
+├── Makefile                        # Atalhos (opcional, ver seção 10)
 ├── docker/
 │   ├── docker-compose.yml          # erp-postgres, airflow-postgres, airflow-*
 │   └── Dockerfile.airflow          # Airflow + Java 17 + PySpark + Delta
 ├── airflow/dags/                   # DAG (Phase 4)
 ├── data/
 │   └── raw_kaggle/                 # CSVs do Kaggle (gitignored)
-├── docs/data_inspection/           # Relatórios gerados pela inspeção
+├── docs/
+│   ├── data_inspection/            # Relatórios gerados pela inspeção
+│   └── images/                     # Screenshots do projeto (Databricks, CLI, Airflow)
 └── src/
+    ├── config/
+    │   └── settings.py               # ✅ Config centralizada (local | databricks)
     ├── replay/
     │   ├── inspect_kaggle_schema.py  # ✅ Profiling dos CSVs
-    │   └── init_erp_schema.sql       # ✅ DDL do ERP (roda no 1º start do Postgres)
+    │   ├── init_erp_schema.sql       # ✅ DDL do ERP (roda no 1º start do Postgres)
+    │   └── load_daily_erp.py         # ✅ Replay diário ERP + caos + export WMS
+    ├── ingestion/
+    │   ├── extract_to_landing.py     # ✅ Extração incremental por watermark -> Parquet
+    │   └── upload_to_databricks.py   # ✅ Upload de Parquet para UC Volume
     └── databricks/
         ├── setup_unity_catalog.sql   # ✅ Catalog, schemas e Volume
         └── check_connection.py       # ✅ Smoke test da conta Databricks
@@ -121,7 +129,7 @@ erp-supply-chain-lakehouse/
 
 ## 7. Como executar (modo local)
 
-Os comandos abaixo são para **PowerShell no Windows**, a partir da raiz do projeto. O equivalente com `make` está na [seção 9](#9-sobre-o-makefile).
+Os comandos abaixo são para **PowerShell no Windows**, a partir da raiz do projeto. O equivalente com `make` está na [seção 10](#10-sobre-o-makefile).
 
 ### 7.1 Pré-requisitos
 
@@ -191,6 +199,29 @@ Ferramentas no host (DBeaver, pgAdmin) conectam no ERP em `localhost:5433`, banc
 docker compose -f docker/docker-compose.yml --env-file .env down      # para, mantém os dados
 docker compose -f docker/docker-compose.yml --env-file .env down -v   # apaga volumes (re-executa o DDL no próximo up)
 ```
+
+### 7.3 Executar o replay diário e a ingestão para Landing (Phase 2)
+
+Com o Docker no ar e o `.venv` ativado, simule um ou mais dias operacionais:
+
+```powershell
+# Dia 1: popula mestres (idempotente) + transações de 2025-01-03 + drops WMS/referência
+python -m src.replay.load_daily_erp --ref-date 2025-01-03
+python -m src.ingestion.extract_to_landing --ref-date 2025-01-03
+
+# Dia 2 com caos controlado (duplicatas de PO, defeitos de DQ e alterações SCD2)
+python -m src.replay.load_daily_erp --ref-date 2025-01-04 --inject-anomalies
+python -m src.ingestion.extract_to_landing --ref-date 2025-01-04
+
+# Opcional: envia os 13 Parquets do dia para o Unity Catalog Volume no Databricks
+python -m src.ingestion.upload_to_databricks --ref-date 2025-01-04
+```
+
+O que validar após rodar:
+- **Watermarks salvos:** `data/lakehouse/landing/_watermarks.json` registra o último `updated_at` extraído por tabela ERP (nos dias seguintes, tabelas mestre sem alteração retornam `0` linhas; alterações de preço/custo ou status retornam apenas os registros modificados).
+- **Parquets particionados localmente:** `data/lakehouse/landing/<source>/<entity>/ref_date=YYYY-MM-DD/data.parquet` (`erp`, `wms` e `reference`).
+- **Correção do `WEATHER_CLEAN.csv`:** o log exibe o aviso da Decisão D2 confirmando o descarte dinâmico das 267 linhas corrompidas.
+- **No Databricks:** os mesmos 13 Parquets aparecem em `/Volumes/<catalog>/landing/raw_files/<source>/<entity>/ref_date=YYYY-MM-DD/`.
 
 ---
 
@@ -272,7 +303,23 @@ Confira antes do push que `git status` **não** lista `.env` nem `data/raw_kaggl
 
 ---
 
-## 9. Sobre o Makefile
+## 9. Evidências de execução (Screenshots)
+
+### Phase 2 — Ingestão incremental por watermark e upload para o Unity Catalog Volume
+
+**1. Pipeline CLI (Replay ERP + Extração incremental + Upload via Databricks SDK):**  
+Execução de um dia operacional (`2025-01-05`) mostrando a detecção dinâmica do trecho corrompido em `WEATHER_CLEAN.csv` (Decisão D2), extração incremental via watermark `updated_at` (`0` linhas em mestres inalterados, apenas deltas em `purchasing`/`sales`), conversão para Parquet particionado e envio direto para o Volume no Databricks.
+
+![Execução do replay diário, extração incremental e upload para Databricks](docs/images/phase2_incremental_ingestion_cli.png)
+
+**2. Databricks Unity Catalog — Estrutura Medallion e Landing Volume:**  
+Catálogo `erp_lakehouse` com os schemas `landing`, `bronze`, `silver` e `gold`, e o Volume gerenciado `landing.raw_files` recebendo os arquivos Parquet particionados por fonte, entidade e `ref_date=YYYY-MM-DD`.
+
+![Databricks Unity Catalog Volume com arquivos Parquet particionados](docs/images/phase2_databricks_uc_volume.png)
+
+---
+
+## 10. Sobre o Makefile
 
 O `make` é só um **atalho de comandos**: `make up` executa o longo `docker compose -f docker/docker-compose.yml --env-file .env up -d`, `make inspect` roda a inspeção etc. **Ele não é obrigatório.** Todo alvo tem um comando equivalente, mostrado neste README. No CI (GitHub Actions, Linux) ele já vem instalado.
 
@@ -280,6 +327,10 @@ O `make` é só um **atalho de comandos**: `make up` executa o longo `docker com
 |---|---|
 | `make install` | `pip install -e ".[dev]"` |
 | `make inspect` | `python src/replay/inspect_kaggle_schema.py --quiet` |
+| `make replay REF_DATE=2025-01-03` | `python -m src.replay.load_daily_erp --ref-date 2025-01-03` |
+| `make replay-chaos REF_DATE=2025-01-04` | `python -m src.replay.load_daily_erp --ref-date 2025-01-04 --inject-anomalies` |
+| `make extract REF_DATE=2025-01-03` | `python -m src.ingestion.extract_to_landing --ref-date 2025-01-03` |
+| `make upload REF_DATE=2025-01-03` | `python -m src.ingestion.upload_to_databricks --ref-date 2025-01-03` |
 | `make lint` | `ruff check src tests airflow; ruff format --check src tests airflow` |
 | `make test` | `python -m pytest` |
 | `make up` | `docker compose -f docker/docker-compose.yml --env-file .env up -d` |
@@ -288,7 +339,7 @@ O `make` é só um **atalho de comandos**: `make up` executa o longo `docker com
 
 Se quiser usá-lo no Windows: abra o **Git Bash** (vem com o Git) ou o WSL e instale o GNU Make (`winget install ezwinports.make`). Os alvos usam sintaxe de shell POSIX, por isso não funcionam no PowerShell puro.
 
-## 10. Solução de problemas
+## 11. Solução de problemas
 
 | Sintoma | Causa / solução |
 |---|---|

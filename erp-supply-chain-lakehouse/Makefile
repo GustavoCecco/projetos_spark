@@ -10,8 +10,8 @@ COMPOSE        := docker compose -f $(COMPOSE_FILE) --env-file $(ENV_FILE)
 REF_DATE       ?= 2025-01-01
 
 .DEFAULT_GOAL := help
-.PHONY: help env install inspect inspect-strict lint format test \
-        build up down reset restart ps logs psql erp-tables clean
+.PHONY: help env install inspect inspect-strict replay replay-chaos extract upload \
+        lint format test build up down reset restart ps logs psql erp-tables clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -32,6 +32,19 @@ inspect: ## Profile raw Kaggle CSVs -> docs/data_inspection/
 
 inspect-strict: ## Same as inspect, but exit 2 on structural issues
 	$(PYTHON) src/replay/inspect_kaggle_schema.py --quiet --strict
+
+# ---------------------------------------------------------------- replay & landing (Phase 2)
+replay: ## Replay one day into Postgres ERP + WMS drop (REF_DATE=YYYY-MM-DD)
+	$(PYTHON) -m src.replay.load_daily_erp --ref-date $(REF_DATE)
+
+replay-chaos: ## Same as replay, with controlled anomalies (dedup, DQ, SCD2)
+	$(PYTHON) -m src.replay.load_daily_erp --ref-date $(REF_DATE) --inject-anomalies
+
+extract: ## Extract ERP watermarks + WMS drops to Landing Parquet
+	$(PYTHON) -m src.ingestion.extract_to_landing --ref-date $(REF_DATE)
+
+upload: ## Upload Landing Parquet for REF_DATE to Databricks UC Volume
+	$(PYTHON) -m src.ingestion.upload_to_databricks --ref-date $(REF_DATE)
 
 # ---------------------------------------------------------------- quality
 lint: ## Ruff lint + format check

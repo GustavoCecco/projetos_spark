@@ -132,16 +132,17 @@ erp-supply-chain-lakehouse/
     ├── test_dq_rules.py
     ├── test_silver_scd2.py
     └── test_gold_marts.py
+```
 
 ---
 
 ## 7. Phased Implementation Plan (Execute One Phase at a Time)
 
-Phase 1 (Foundation & Data Inspection): Scaffold project files (pyproject.toml, .env.example, Makefile, Docker Compose with Postgres ERP + Airflow) and build inspect_kaggle_schema.py so actual CSV column names from umuttuygurr/supply-chain-v2 are verified before writing SQL/Spark schemas.
-Phase 2 (ERP Replay & Landing Ingestion): Implement init_erp_schema.sql, load_daily_erp.py (with --inject-anomalies), extract_to_landing.py, and upload_to_databricks.py.
-Phase 3 (PySpark Medallion + DQ Engine — Local First): Implement spark_session.py, io_utils.py, dq_rules.py, bronze_ingestion.py, silver_transform.py (including SCD2), and gold_modeling.py. Validate with multi-day local runs.
-Phase 4 (Unit Tests, CI/CD & Airflow DAG): Write pytest + chispa test suites, configure .github/workflows/ci.yml, and wire the full Airflow DAG with TaskGroups.
-Phase 5 (Databricks Free Edition Integration & Portfolio Docs): Run setup_unity_catalog.sql, deploy the Serverless Databricks Job, execute Airflow in EXECUTION_MODE=databricks, build the Databricks SQL Dashboard using dashboard_queries.sql, and finalize README.md with architecture diagram, trade-offs, and screenshots.
+- **Phase 1 (Foundation & Data Inspection):** Scaffold project files (`pyproject.toml`, `.env.example`, `Makefile`, Docker Compose with Postgres ERP + Airflow) and build `inspect_kaggle_schema.py` so actual CSV column names from `umuttuygurr/supply-chain-v2` are verified before writing SQL/Spark schemas.
+- **Phase 2 (ERP Replay & Landing Ingestion):** Implement `init_erp_schema.sql`, `load_daily_erp.py` (with `--inject-anomalies`), `extract_to_landing.py`, and `upload_to_databricks.py`.
+- **Phase 3 (PySpark Medallion + DQ Engine — Local First):** Implement `spark_session.py`, `io_utils.py`, `dq_rules.py`, `bronze_ingestion.py`, `silver_transform.py` (including SCD2), and `gold_modeling.py`. Validate with multi-day local runs.
+- **Phase 4 (Unit Tests, CI/CD & Airflow DAG):** Write `pytest` + `chispa` test suites, configure `.github/workflows/ci.yml`, and wire the full Airflow DAG with TaskGroups.
+- **Phase 5 (Databricks Free Edition Integration & Portfolio Docs):** Run `setup_unity_catalog.sql`, deploy the Serverless Databricks Job, execute Airflow in `EXECUTION_MODE=databricks`, build the Databricks SQL Dashboard using `dashboard_queries.sql`, and finalize `README.md` with architecture diagram, trade-offs, and screenshots.
 
 
 ---
