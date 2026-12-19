@@ -1,0 +1,7 @@
+# Dependências do Laboratório de Estudos PySpark
+# PySpark 3.5.x é a versão LTS mais adotada em produção (compatível com Python 3.9-3.11 e Java 11/17)
+pyspark>=3.5.0,<4.0.0
+
+# Usados pelo setup_dados.py para gerar pedidos.parquet rapidamente com tipos nativos
+pyarrow>=14.0.0
+pandas>=2.0.0

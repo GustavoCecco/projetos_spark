@@ -1,0 +1,299 @@
+# ERP & Supply Chain Data Lakehouse (365-Day Logistics)
+
+Projeto de portfólio de **Engenharia de Dados** que simula, dia a dia, a operação de um ERP de supply chain e a transforma em um **Lakehouse Medallion (Bronze → Silver → Gold)** com PySpark + Delta Lake, orquestrado pelo Apache Airflow e executável em **dois modos**:
+
+| Modo | Onde roda o processamento | Para quê |
+|---|---|---|
+| `local` | Docker Compose (Postgres ERP + Airflow + PySpark/Delta local) | Desenvolvimento, testes e CI sem custo |
+| `databricks` | Airflow local envia os lotes diários para um **Unity Catalog Volume** e dispara **Jobs Serverless** no Databricks Free Edition | Demonstração "cloud" com tabelas UC e dashboard Databricks SQL |
+
+> [!NOTE]
+> **Status atual: Phase 1 concluída** (fundação + inspeção dos dados). As fases seguintes estão descritas em [SPEC.MD](SPEC.MD#7-phased-implementation-plan-execute-one-phase-at-a-time).
+
+---
+
+## 1. Problema de negócio
+
+Uma empresa importa 120 SKUs de 12 fornecedores (China, Alemanha, Japão, EUA…) para um centro de distribuição em Istambul e vende por 4 canais. O projeto responde:
+
+- **Quais fornecedores entregam no prazo e completo (OTIF)?** E quanto eventos/clima encarecem as compras (sobretaxas)?
+- **Onde está o risco de estoque?** Dias de ruptura, giro, custo de armazenagem, segmentado por categoria e **classe ABC**.
+- **Os dados são confiáveis?** Observabilidade de qualidade: registros processados vs. em quarentena e regras que mais falham.
+
+## 2. Arquitetura
+
+```mermaid
+flowchart LR
+    subgraph SRC["Fontes simuladas (replay diário)"]
+        CSV["Kaggle CSVs<br/>data/raw_kaggle"] --> REPLAY["load_daily_erp.py<br/>--ref-date --inject-anomalies"]
+        REPLAY --> PG[("PostgreSQL 16<br/>erp_db")]
+        CSV --> WMS["Export WMS/eventos<br/>data/landing/wms/ref_date=..."]
+    end
+
+    subgraph AF["Apache Airflow (Docker, LocalExecutor)"]
+        EXT["extract_to_landing.py<br/>watermark updated_at"]
+    end
+
+    PG --> EXT
+    WMS --> EXT
+    EXT --> LAND["Landing Parquet<br/>ref_date=YYYY-MM-DD"]
+
+    subgraph LH["Lakehouse Delta (local ou Databricks UC)"]
+        BR["Bronze<br/>raw + audit, replaceWhere"] --> SV["Silver<br/>dedup, DQ + quarentena,<br/>PII hash, SCD2"]
+        SV --> GD["Gold<br/>star schema + marts"]
+    end
+
+    LAND --> BR
+    GD --> DASH["Databricks SQL<br/>Dashboard"]
+```
+
+Detalhes completos de camadas, regras de qualidade, SCD2 e DAG: [SPEC.MD](SPEC.MD).
+
+## 3. Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | Python 3.11 |
+| Processamento | PySpark 3.5.3 + Delta Lake 3.2.1 (**somente DataFrame API / Spark SQL**, compatível com Spark Connect/Serverless) |
+| Orquestração | Apache Airflow 2.10.5 + `apache-airflow-providers-databricks` |
+| Fonte transacional | PostgreSQL 16 (Docker) |
+| Cloud | Databricks Free Edition (Serverless, Unity Catalog, Jobs, SQL Warehouse 2X-Small) |
+| Qualidade/Testes | Motor DQ próprio (padrão quarentena), `pytest`, `chispa`, `ruff` |
+| CI/CD | GitHub Actions |
+
+## 4. Dados
+
+Base: dataset sintético Kaggle [`umuttuygurr/supply-chain-v2`](https://www.kaggle.com/datasets/umuttuygurr/supply-chain-v2) (365 dias de 2025, 13 CSVs relacionais).
+
+| Origem simulada | Tabelas | Como chega ao lakehouse |
+|---|---|---|
+| **ERP (Postgres `erp_db`, schema `erp`)** | `products`, `suppliers`, `product_suppliers`, `supply_routes`, `customers`, `sales_channels`, `purchasing`, `sales` | Extração incremental por watermark (`updated_at`) |
+| **WMS / externos (arquivos)** | `daily_stock`, `weather_clean`, `special_events`, `calendar` | File drop particionado por `ref_date` |
+| **Referência analítica** | `abc_segment` | Arquivo de referência, enriquece o Gold |
+
+### Achados da inspeção (Phase 1)
+
+Antes de escrever qualquer schema, os CSVs foram perfilados por [`inspect_kaggle_schema.py`](src/replay/inspect_kaggle_schema.py). Relatório completo: [docs/data_inspection/kaggle_schema_report.md](docs/data_inspection/kaggle_schema_report.md).
+
+- 🐞 **`WEATHER_CLEAN.csv` corrompido**: o conteúdo inteiro de `ABC_SEGMENT` está colado a partir da linha 3287 → corrigido na carga.
+- 💲 **Não existem colunas de sobretaxa** → calculada como `unit_cost − base_cost` (point-in-time SCD2).
+- 📅 Há POs de backlog em 2024-12-17 e recebimentos até 2026-01-30 → janela de replay `2024-12-17..2026-01-30`.
+- ✅ Zero órfãos em todas as FKs; 1 fornecedor primário por produto.
+
+Todas as decisões estão registradas no [Decision Log do SPEC](SPEC.MD#8-decision-log-phase-1-data-inspection-findings).
+
+## 5. Status do projeto
+
+| Fase | Escopo | Status |
+|---|---|---|
+| 1 | Fundação (pyproject, Docker Compose, Makefile, `.env`) + inspeção dos CSVs + DDL do ERP | ✅ Concluída |
+| 2 | Replay diário do ERP (com caos), extração para landing, upload para UC Volume | ⏳ Próxima |
+| 3 | Bronze/Silver/Gold em PySpark + motor de DQ + SCD2 (local) | ⏳ |
+| 4 | Testes (pytest/chispa), CI GitHub Actions, DAG Airflow completa | ⏳ |
+| 5 | Integração Databricks (Job Serverless, dashboard) + documentação final | ⏳ |
+
+## 6. Estrutura do repositório
+
+```text
+erp-supply-chain-lakehouse/
+├── SPEC.MD                         # Especificação + decision log
+├── README.md
+├── pyproject.toml                  # Dependências + config ruff/pytest
+├── .env.example                    # Template de variáveis (copiar para .env)
+├── Makefile                        # Atalhos (opcional, ver seção 9)
+├── docker/
+│   ├── docker-compose.yml          # erp-postgres, airflow-postgres, airflow-*
+│   └── Dockerfile.airflow          # Airflow + Java 17 + PySpark + Delta
+├── airflow/dags/                   # DAG (Phase 4)
+├── data/
+│   └── raw_kaggle/                 # CSVs do Kaggle (gitignored)
+├── docs/data_inspection/           # Relatórios gerados pela inspeção
+└── src/
+    ├── replay/
+    │   ├── inspect_kaggle_schema.py  # ✅ Profiling dos CSVs
+    │   └── init_erp_schema.sql       # ✅ DDL do ERP (roda no 1º start do Postgres)
+    └── databricks/
+        ├── setup_unity_catalog.sql   # ✅ Catalog, schemas e Volume
+        └── check_connection.py       # ✅ Smoke test da conta Databricks
+```
+
+---
+
+## 7. Como executar (modo local)
+
+Os comandos abaixo são para **PowerShell no Windows**, a partir da raiz do projeto. O equivalente com `make` está na [seção 9](#9-sobre-o-makefile).
+
+### 7.1 Pré-requisitos
+
+- [Python 3.11](https://www.python.org/downloads/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) **em execução** (≈ 4 GB de RAM livres para os containers)
+- Git
+- Conta no Kaggle (para baixar o dataset)
+
+### 7.2 Passo a passo
+
+**1. Baixe o dataset** e extraia os 13 CSVs em `data/raw_kaggle/`:
+
+```powershell
+Expand-Archive -Path data\raw_kaggle\archive.zip -DestinationPath data\raw_kaggle -Force
+Get-ChildItem data\raw_kaggle\*.csv | Measure-Object   # deve mostrar Count = 13
+```
+
+**2. Crie o ambiente virtual e instale as dependências:**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -e ".[dev]"
+```
+
+> Se o PowerShell bloquear o `Activate.ps1`, rode uma vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+**3. Rode a inspeção dos CSVs** (gera `docs/data_inspection/kaggle_schema_report.{md,json}`):
+
+```powershell
+python src/replay/inspect_kaggle_schema.py --quiet
+```
+
+Saída esperada: 13 arquivos perfilados e **1 aviso estrutural** (o `WEATHER_CLEAN.csv` corrompido, que já é tratado por design).
+
+**4. Configure o `.env`:**
+
+```powershell
+Copy-Item .env.example .env
+# Gere uma Fernet key para o Airflow e cole em AIRFLOW_FERNET_KEY no .env:
+python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+```
+
+**5. Suba a stack Docker** (o primeiro build leva alguns minutos: baixa Airflow, Java e Spark):
+
+```powershell
+docker compose -f docker/docker-compose.yml --env-file .env up -d --build
+docker compose -f docker/docker-compose.yml --env-file .env ps
+```
+
+Aguarde `airflow-init` terminar (`exited (0)`) e os demais ficarem `healthy`.
+
+**6. Valide:**
+
+| O quê | Como | Esperado |
+|---|---|---|
+| Airflow UI | http://localhost:8080 (usuário/senha `airflow` / `airflow`) | UI abre; ainda sem DAGs (Phase 4) |
+| ERP Postgres | `docker compose -f docker/docker-compose.yml --env-file .env exec erp-postgres psql -U erp_user -d erp_db -c "\dt erp.*"` | 8 tabelas no schema `erp` (vazias até a Phase 2) |
+| Spark no container | `docker compose -f docker/docker-compose.yml --env-file .env exec airflow-scheduler python -c "import pyspark, delta; print(pyspark.__version__)"` | `3.5.3` |
+
+Ferramentas no host (DBeaver, pgAdmin) conectam no ERP em `localhost:5433`, banco `erp_db`, usuário `erp_user`.
+
+**7. Parar / resetar:**
+
+```powershell
+docker compose -f docker/docker-compose.yml --env-file .env down      # para, mantém os dados
+docker compose -f docker/docker-compose.yml --env-file .env down -v   # apaga volumes (re-executa o DDL no próximo up)
+```
+
+---
+
+## 8. Preparação do Databricks (fazer antes da Phase 2)
+
+Nada aqui gera custo: o **Databricks Free Edition** é gratuito e 100% serverless. O objetivo agora é deixar conta, token, catálogo e Volume prontos. **Jobs e dashboard só serão criados na Phase 5.**
+
+### Passo 1: Criar a conta Free Edition
+1. Acesse https://www.databricks.com/learn/free-edition e clique em **Sign up**.
+2. Entre com Google, Microsoft ou e-mail. Um workspace é criado automaticamente.
+3. Copie a URL do workspace do navegador (ex.: `https://dbc-a1b2c3d4-e5f6.cloud.databricks.com`). Esse é o seu **`DATABRICKS_HOST`** (sem a barra final e sem nada depois do `.com`).
+
+### Passo 2: Gerar um Personal Access Token (PAT)
+1. No workspace, clique no seu avatar (canto superior direito) → **Settings**.
+2. **User → Developer → Access tokens → Manage → Generate new token**.
+3. Comentário: `airflow-local`; validade: 90 dias.
+4. Copie o token (começa com `dapi...`). **Ele só aparece uma vez.** Esse é o **`DATABRICKS_TOKEN`**.
+
+> [!CAUTION]
+> O token dá acesso total ao seu workspace. Ele vai **somente** no `.env` (que está no `.gitignore`). Nunca faça commit dele nem cole em notebooks.
+
+### Passo 3: Criar catálogo, schemas e Volume
+1. No menu lateral, abra **SQL Editor**.
+2. No seletor de compute, escolha o **Serverless Starter Warehouse** (já vem criado na Free Edition).
+3. Cole e execute o conteúdo de [`src/databricks/setup_unity_catalog.sql`](src/databricks/setup_unity_catalog.sql) (botão **Run all**).
+4. Resultado esperado: o catálogo `erp_lakehouse` com os schemas `landing`, `bronze`, `silver`, `gold` e o Volume `landing.raw_files`.
+
+> [!IMPORTANT]
+> Se `CREATE CATALOG` falhar por permissão, use o catálogo padrão `workspace`: troque `erp_lakehouse` por `workspace` no script, rode de novo sem o passo 1 do script e defina `DATABRICKS_CATALOG=workspace` no `.env`. O restante do projeto se adapta por variável de ambiente.
+
+### Passo 4: Conferir no Catalog Explorer
+Menu **Catalog** → `erp_lakehouse` → `landing` → **Volumes** → `raw_files`. O caminho do Volume é:
+
+```text
+/Volumes/erp_lakehouse/landing/raw_files/
+```
+
+É para lá que o Airflow vai enviar os Parquet diários (`<source>/<entity>/ref_date=YYYY-MM-DD/`) a partir da Phase 2.
+
+### Passo 5: Preencher o `.env` e testar a conexão
+
+```dotenv
+DATABRICKS_HOST=https://dbc-xxxxxxxx-xxxx.cloud.databricks.com
+DATABRICKS_TOKEN=dapi...
+DATABRICKS_CATALOG=erp_lakehouse
+DATABRICKS_LANDING_SCHEMA=landing
+DATABRICKS_VOLUME=raw_files
+```
+
+```powershell
+python src/databricks/check_connection.py
+```
+
+O script valida a autenticação, o catálogo, os 4 schemas e o Volume, faz um **upload e delete de teste** no Volume e lista os SQL Warehouses. O esperado é `All checks passed.`
+
+### Passo 6 (recomendado): Publicar o repositório no GitHub
+O Job Serverless da Phase 5 vai ler o código direto do GitHub (Git folder / `git_source`). Já vale criar o repositório:
+
+```powershell
+git init
+git add .
+git commit -m "Phase 1: foundation, data inspection and ERP schema"
+git branch -M main
+git remote add origin https://github.com/<seu-usuario>/erp-supply-chain-lakehouse.git
+git push -u origin main
+```
+
+Confira antes do push que `git status` **não** lista `.env` nem `data/raw_kaggle/*.csv`.
+
+### Limites da Free Edition que moldam o projeto
+
+| Limite | Impacto no design |
+|---|---|
+| Somente compute serverless (Spark Connect) | Proibido RDD/`sparkContext`; somente DataFrame API e Spark SQL |
+| Cota diária de uso justo | Backfills grandes devem rodar no modo `local`; no Databricks, poucos dias por vez |
+| Máx. 5 tasks de job simultâneas | Job com Bronze → Silver → Gold sequenciais |
+| 1 SQL Warehouse 2X-Small | Marts Gold pré-agregados para o dashboard ser leve |
+| Internet de saída restrita | Nada de baixar pacotes/JARs em runtime; Delta já é nativo |
+
+---
+
+## 9. Sobre o Makefile
+
+O `make` é só um **atalho de comandos**: `make up` executa o longo `docker compose -f docker/docker-compose.yml --env-file .env up -d`, `make inspect` roda a inspeção etc. **Ele não é obrigatório.** Todo alvo tem um comando equivalente, mostrado neste README. No CI (GitHub Actions, Linux) ele já vem instalado.
+
+| `make` | PowerShell equivalente |
+|---|---|
+| `make install` | `pip install -e ".[dev]"` |
+| `make inspect` | `python src/replay/inspect_kaggle_schema.py --quiet` |
+| `make lint` | `ruff check src tests airflow; ruff format --check src tests airflow` |
+| `make test` | `python -m pytest` |
+| `make up` | `docker compose -f docker/docker-compose.yml --env-file .env up -d` |
+| `make down` / `make reset` | `... down` / `... down -v` |
+| `make psql` | `docker compose -f docker/docker-compose.yml --env-file .env exec erp-postgres psql -U erp_user -d erp_db` |
+
+Se quiser usá-lo no Windows: abra o **Git Bash** (vem com o Git) ou o WSL e instale o GNU Make (`winget install ezwinports.make`). Os alvos usam sintaxe de shell POSIX, por isso não funcionam no PowerShell puro.
+
+## 10. Solução de problemas
+
+| Sintoma | Causa / solução |
+|---|---|
+| `docker: unknown command: docker compose` | Use `docker-compose` (binário standalone do Docker Desktop) com os mesmos argumentos |
+| Porta 5433 ou 8080 ocupada | Altere `ERP_DB_PORT` / `AIRFLOW_WEB_PORT` no `.env` |
+| Tabelas `erp.*` não aparecem | O DDL só roda com o volume vazio: `docker compose ... down -v` e suba de novo |
+| `airflow-init` falha | `docker compose ... logs airflow-init`; normalmente o Postgres de metadados ainda não estava pronto (rode `up -d` novamente) |
+| `check_connection.py` → 401/403 | Token expirado/incorreto ou `DATABRICKS_HOST` com caminho extra após `.com` |

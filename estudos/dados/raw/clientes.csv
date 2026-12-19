@@ -1,0 +1,81 @@
+id_cliente;nome;email;cidade;estado;segmento;data_cadastro
+CLI-001;Daniela Silva;daniela.silva1@empresa.com.br;Fortaleza; ce ;VIP;2024-03-08
+CLI-002;  BRUNO SILVA  ;bruno.silva2@gmail.com;Salvador; ba ;VIP;2024-04-04
+CLI-003;Vinicius Pereira;;Rio de Janeiro;RJ;Varejo;2023-12-11
+CLI-004;daniela santos;daniela.santos4@outlook.com;  Recife ;PE;Corporativo;2024-01-23
+CLI-005; carlos   NASCIMENTO ;carlos.nascimento5@outlook.com;  Recife ; pe ;;2023-10-24
+CLI-006; carlos   GOMES ;;Belo Horizonte;MG;Varejo;2023-08-03
+CLI-007;Igor Fernandes;igor.fernandes7@empresa.com.br;  Salvador ;BA;Corporativo;2024-10-17
+CLI-008;Tatiana Souza;tatiana.souza8@gmail.com;Niteroi;RJ;Corporativo;2023-08-05
+CLI-009;vinicius fernandes;vinicius.fernandes9@uol.com.br;Brasilia;DF;Varejo;2024-07-05
+CLI-010;Igor Fernandes;igor.fernandes10@uol.com.br;Curitiba; pr ;VIP;2023-02-18
+CLI-011;Daniela Oliveira;daniela.oliveira11@uol.com.br;Recife; pe ;Corporativo;2024-07-20
+CLI-012;Ana Araujo;ana.araujo12@outlook.com;Brasilia;DF;Varejo;2023-09-27
+CLI-013; sergio   CARVALHO ;sergio.carvalho13@outlook.com;  Brasilia ;DF;Varejo;2024-07-06
+CLI-014;Sergio Silva;sergio.silva14@gmail.com;Curitiba;PR;Varejo;2023-09-04
+CLI-015;  VINICIUS SANTOS  ;vinicius.santos15@gmail.com;  Salvador ;BA;Corporativo;2023-06-19
+CLI-016;Igor Nascimento;igor.nascimento16@empresa.com.br;Salvador;BA;;2024-11-18
+CLI-017;Mariana Almeida;mariana.almeida17@empresa.com.br;  Niteroi ; rj ;VIP;2023-08-14
+CLI-018;Ana Santos;;Campinas;SP;Varejo;2023-10-13
+CLI-019;Rafaela Souza;rafaela.souza19@uol.com.br;Niteroi;RJ;Varejo;2024-11-05
+CLI-020;Olivia Costa;olivia.costa20@gmail.com;Brasilia;DF;Varejo;2023-12-14
+CLI-021; daniela   SOUZA ;daniela.souza21@empresa.com.br;Porto Alegre; rs ;Varejo;2024-07-17
+CLI-022;Daniela Silva;daniela.silva22@gmail.com;Campinas;SP;Varejo;2024-05-07
+CLI-023;Gabriel Gomes;;Porto Alegre; rs ;Corporativo;2024-12-14
+CLI-024;Tatiana Araujo;;  Belo Horizonte ; mg ;;2023-11-18
+CLI-025;Bruno Silva;bruno.silva25@empresa.com.br;  Sao Paulo ;SP;Varejo;
+CLI-026;Carlos Araujo;carlos.araujo26@empresa.com.br;Recife;PE;Corporativo;2024-08-01
+CLI-027;Sergio Costa;sergio.costa27@outlook.com;  Niteroi ;RJ;;2023-11-20
+CLI-028;Carlos Silva;carlos.silva28@gmail.com;Campinas;SP;Varejo;2023-03-12
+CLI-029; helena   COSTA ;helena.costa29@outlook.com;Recife;PE;VIP;
+CLI-030;Tatiana Pereira;;Rio de Janeiro;RJ;;2023-10-06
+CLI-031; juliana   LIMA ;juliana.lima31@outlook.com;Salvador;BA;Varejo;2024-03-09
+CLI-032;  IGOR SILVA  ;igor.silva32@outlook.com;Rio de Janeiro;RJ;Corporativo;2023-04-25
+CLI-033;Carlos Fernandes;carlos.fernandes33@outlook.com;Recife;PE;Varejo;2023-02-10
+CLI-034;Mariana Souza;mariana.souza34@outlook.com;Salvador;BA;VIP;2023-08-31
+CLI-035;Fernanda Carvalho;fernanda.carvalho35@gmail.com;Rio de Janeiro;RJ;Corporativo;2023-09-12
+CLI-036;Igor Oliveira;;Sao Paulo;SP;Corporativo;2023-08-22
+CLI-037;Helena Silva;helena.silva37@outlook.com;Campinas;SP;;2024-11-26
+CLI-038;Tatiana Costa;;Belo Horizonte; mg ;Varejo;
+CLI-039;yasmin rodrigues;yasmin.rodrigues39@uol.com.br;  Recife ;PE;VIP;2023-02-15
+CLI-040;Olivia Silva;olivia.silva40@empresa.com.br;Curitiba;PR;Varejo;2024-11-10
+CLI-041;Daniela Fernandes;daniela.fernandes41@uol.com.br;Curitiba;PR;Varejo;2024-11-11
+CLI-042;Nicolas Araujo;;Recife;PE;Varejo;2023-08-04
+CLI-043;Olivia Carvalho;olivia.carvalho43@uol.com.br;Florianopolis;SC;Corporativo;2023-06-23
+CLI-044;Carlos Pereira;carlos.pereira44@outlook.com;Campinas;SP;;2023-07-23
+CLI-045;  EDUARDO SILVA  ;eduardo.silva45@gmail.com;Florianopolis;SC;Varejo;2024-01-29
+CLI-046; rafaela   RODRIGUES ;rafaela.rodrigues46@gmail.com;Campinas;SP;;2023-02-21
+CLI-047;Tatiana Souza;;Rio de Janeiro;RJ;VIP;2024-03-29
+CLI-048;Yasmin Gomes;yasmin.gomes48@uol.com.br;Rio de Janeiro;RJ;Varejo;2024-10-14
+CLI-049;Igor Carvalho;igor.carvalho49@empresa.com.br;Belo Horizonte;MG;Varejo;2023-11-24
+CLI-050;  TATIANA SANTOS  ;tatiana.santos50@empresa.com.br;Fortaleza; ce ;Varejo;2024-03-01
+CLI-051;Bruno Souza;bruno.souza51@gmail.com;  Recife ;PE;Varejo;2024-02-04
+CLI-052;Olivia Nascimento;olivia.nascimento52@empresa.com.br;Florianopolis; sc ;Varejo;2024-11-15
+CLI-053; nicolas   FERNANDES ;nicolas.fernandes53@empresa.com.br;Recife;PE;VIP;2023-01-28
+CLI-054;Carlos Araujo;carlos.araujo54@empresa.com.br;Sao Paulo;SP;Corporativo;2024-01-24
+CLI-055;Igor Carvalho;igor.carvalho55@gmail.com;Florianopolis; sc ;Varejo;2023-03-12
+CLI-056;  BRUNO CARVALHO  ;bruno.carvalho56@gmail.com;  Recife ; pe ;;2023-08-12
+CLI-057; paulo   FERNANDES ;paulo.fernandes57@gmail.com;  Rio de Janeiro ;RJ;Varejo;2024-08-12
+CLI-058;Nicolas Rodrigues;nicolas.rodrigues58@empresa.com.br;Campinas;SP;;2023-05-04
+CLI-059;  VINICIUS CARVALHO  ;vinicius.carvalho59@outlook.com;Campinas;SP;Corporativo;2023-04-19
+CLI-060;Olivia Costa;olivia.costa60@empresa.com.br;Porto Alegre; rs ;;2024-07-05
+CLI-061;Rafaela Almeida;rafaela.almeida61@outlook.com;Curitiba;PR;Varejo;2024-04-06
+CLI-062;Helena Carvalho;helena.carvalho62@uol.com.br;Curitiba; pr ;Varejo;2023-12-30
+CLI-063; igor   COSTA ;igor.costa63@outlook.com;Salvador; ba ;Varejo;2024-02-21
+CLI-064;Rafaela Nascimento;rafaela.nascimento64@uol.com.br;  Florianopolis ;SC;Varejo;2023-09-07
+CLI-065;Juliana Araujo;juliana.araujo65@outlook.com;Porto Alegre;RS;Varejo;2023-10-05
+CLI-066; juliana   PEREIRA ;juliana.pereira66@outlook.com;Campinas;SP;;2023-08-10
+CLI-067;Rafaela Pereira;rafaela.pereira67@outlook.com;Campinas;SP;Varejo;2023-01-15
+CLI-068; tatiana   OLIVEIRA ;tatiana.oliveira68@outlook.com;Fortaleza;CE;Corporativo;2023-01-13
+CLI-069;Vinicius Pereira;vinicius.pereira69@empresa.com.br;Sao Paulo;SP;Varejo;2024-02-15
+CLI-070;Rafaela Santos;rafaela.santos70@empresa.com.br;Rio de Janeiro;RJ;Varejo;2023-05-02
+CLI-071;Tatiana Carvalho;tatiana.carvalho71@empresa.com.br;Salvador;BA;Varejo;2024-03-15
+CLI-072;Juliana Lima;juliana.lima72@gmail.com;Niteroi;RJ;Varejo;2023-06-27
+CLI-073; tatiana   SANTOS ;tatiana.santos73@uol.com.br;Belo Horizonte; mg ;Varejo;2024-04-09
+CLI-074; carlos   ARAUJO ;carlos.araujo74@empresa.com.br;Porto Alegre; rs ;Varejo;2023-05-26
+CLI-075; carlos   SILVA ;carlos.silva75@outlook.com;Florianopolis; sc ;;2023-10-06
+CLI-003;Vinicius Pereira;;Rio de Janeiro;RJ;Varejo;2023-12-11
+CLI-011;Daniela Oliveira;daniela.oliveira11@uol.com.br;Recife; pe ;Corporativo;2024-07-20
+CLI-026;Carlos Araujo;carlos.araujo26@empresa.com.br;Recife;PE;Corporativo;2024-08-01
+CLI-006; carlos   GOMES ;;Belo Horizonte;MG;Varejo;2023-08-03
+CLI-019;Rafaela Souza;;Niteroi;RJ;Varejo;2024-11-05

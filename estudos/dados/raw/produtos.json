@@ -1,0 +1,944 @@
+[
+  {
+    "id_produto": "PRD-001",
+    "nome_produto": "Notebook Pro 15",
+    "categoria": "Eletronicos",
+    "preco_unitario": 4899.9,
+    "ativo": true,
+    "tags": [
+      "bivolt",
+      "corporativo",
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.44,
+      "altura_cm": 3.3,
+      "largura_cm": 22.3,
+      "profundidade_cm": 11.0
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-002",
+    "nome_produto": "Notebook Ultrafino 14",
+    "categoria": "Eletronicos",
+    "preco_unitario": 3699.0,
+    "ativo": true,
+    "tags": [
+      "mais_vendido"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.99,
+      "altura_cm": 24.3,
+      "largura_cm": 39.4,
+      "profundidade_cm": 18.4
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-003",
+    "nome_produto": "Monitor LED 27 4K",
+    "categoria": "Eletronicos",
+    "preco_unitario": 2199.9,
+    "ativo": true,
+    "tags": [
+      "home_office",
+      "frete_gratis",
+      "sustentavel"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.91,
+      "altura_cm": 17.5,
+      "largura_cm": 31.1,
+      "profundidade_cm": 27.7
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-004",
+    "nome_produto": "Monitor Curvo 32",
+    "categoria": "Eletronicos",
+    "preco_unitario": 2799.0,
+    "ativo": true,
+    "tags": [
+      "sustentavel",
+      "corporativo",
+      "frete_gratis"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.87,
+      "altura_cm": 15.5,
+      "largura_cm": 17.8,
+      "profundidade_cm": 4.9
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-005",
+    "nome_produto": "Tablet Studio 11",
+    "categoria": "Eletronicos",
+    "preco_unitario": 1899.5,
+    "ativo": true,
+    "tags": [
+      "sustentavel",
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.2,
+      "altura_cm": 33.2,
+      "largura_cm": 37.5,
+      "profundidade_cm": 17.4
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-006",
+    "nome_produto": "Smartphone X10",
+    "categoria": "Eletronicos",
+    "preco_unitario": 2599.0,
+    "ativo": true,
+    "tags": [
+      "gamer"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.07,
+      "altura_cm": 5.8,
+      "largura_cm": 35.9,
+      "profundidade_cm": 26.2
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-007",
+    "nome_produto": "Smartwatch Fit Pro",
+    "categoria": "Eletronicos",
+    "preco_unitario": 899.9,
+    "ativo": true,
+    "tags": [
+      "bivolt",
+      "corporativo",
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.35,
+      "altura_cm": 19.1,
+      "largura_cm": 29.9,
+      "profundidade_cm": 16.0
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-008",
+    "nome_produto": "Caixa de Som Bluetooth",
+    "categoria": "Eletronicos",
+    "preco_unitario": 349.9,
+    "ativo": true,
+    "tags": [
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.12,
+      "altura_cm": 6.3,
+      "largura_cm": 16.5,
+      "profundidade_cm": 26.7
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-009",
+    "nome_produto": "Webcam Full HD Pro",
+    "categoria": "Eletronicos",
+    "preco_unitario": 289.0,
+    "ativo": true,
+    "tags": [
+      "frete_gratis"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.7,
+      "altura_cm": 22.1,
+      "largura_cm": 14.6,
+      "profundidade_cm": 6.4
+    },
+    "fornecedor": {
+      "nome": "Pacific Electronics",
+      "pais": "Estados Unidos"
+    }
+  },
+  {
+    "id_produto": "PRD-010",
+    "nome_produto": "Mouse Sem Fio Ergonomico",
+    "categoria": "Perifericos",
+    "preco_unitario": 149.9,
+    "ativo": true,
+    "tags": [],
+    "dimensoes": {
+      "peso_kg": 0.2,
+      "altura_cm": 15.5,
+      "largura_cm": 14.0,
+      "profundidade_cm": 25.6
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-011",
+    "nome_produto": "Mouse Gamer RGB 16000DPI",
+    "categoria": "Perifericos",
+    "preco_unitario": 259.9,
+    "ativo": true,
+    "tags": [
+      "mais_vendido",
+      "lancamento"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.97,
+      "altura_cm": 25.6,
+      "largura_cm": 25.4,
+      "profundidade_cm": 9.7
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-012",
+    "nome_produto": "Teclado Mecanico Switch Brown",
+    "categoria": "Perifericos",
+    "preco_unitario": 429.9,
+    "ativo": true,
+    "tags": [
+      "promocao",
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.16,
+      "altura_cm": 14.7,
+      "largura_cm": 41.9,
+      "profundidade_cm": 16.2
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-013",
+    "nome_produto": "Teclado Compacto Bluetooth",
+    "categoria": "Perifericos",
+    "preco_unitario": 219.0,
+    "ativo": true,
+    "tags": [
+      "home_office"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.97,
+      "altura_cm": 30.2,
+      "largura_cm": 18.6,
+      "profundidade_cm": 24.1
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-014",
+    "nome_produto": "Headset Noise Cancelling",
+    "categoria": "Perifericos",
+    "preco_unitario": 599.9,
+    "ativo": false,
+    "tags": [
+      "home_office"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.8,
+      "altura_cm": 29.6,
+      "largura_cm": 28.2,
+      "profundidade_cm": 20.5
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-015",
+    "nome_produto": "Microfone Condensador USB",
+    "categoria": "Perifericos",
+    "preco_unitario": 389.5,
+    "ativo": true,
+    "tags": [
+      "bivolt",
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.41,
+      "altura_cm": 20.2,
+      "largura_cm": 26.7,
+      "profundidade_cm": 14.7
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-016",
+    "nome_produto": "Hub USB-C 8 em 1",
+    "categoria": "Perifericos",
+    "preco_unitario": 179.9,
+    "ativo": true,
+    "tags": [
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.24,
+      "altura_cm": 9.7,
+      "largura_cm": 36.0,
+      "profundidade_cm": 3.2
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-017",
+    "nome_produto": "Dock Station Thunderbolt",
+    "categoria": "Perifericos",
+    "preco_unitario": 849.0,
+    "ativo": true,
+    "tags": [
+      "sustentavel",
+      "bivolt",
+      "gamer"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.04,
+      "altura_cm": 23.5,
+      "largura_cm": 11.1,
+      "profundidade_cm": 29.0
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-018",
+    "nome_produto": "Mousepad Extra Grande",
+    "categoria": "Perifericos",
+    "preco_unitario": 79.9,
+    "ativo": true,
+    "tags": [
+      "gamer",
+      "mais_vendido",
+      "sustentavel"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.23,
+      "altura_cm": 5.3,
+      "largura_cm": 41.4,
+      "profundidade_cm": 2.4
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-019",
+    "nome_produto": "Cadeira Ergonomica Mesh",
+    "categoria": "Moveis",
+    "preco_unitario": 1299.0,
+    "ativo": true,
+    "tags": null,
+    "dimensoes": {
+      "peso_kg": 7.67,
+      "altura_cm": 62.9,
+      "largura_cm": 25.8,
+      "profundidade_cm": 33.9
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-020",
+    "nome_produto": "Cadeira Presidente Couro",
+    "categoria": "Moveis",
+    "preco_unitario": 1699.9,
+    "ativo": true,
+    "tags": [
+      "sustentavel",
+      "mais_vendido"
+    ],
+    "dimensoes": {
+      "peso_kg": 15.78,
+      "altura_cm": 81.3,
+      "largura_cm": 121.0,
+      "profundidade_cm": 27.8
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-021",
+    "nome_produto": "Mesa Escritorio 140cm",
+    "categoria": "Moveis",
+    "preco_unitario": 899.0,
+    "ativo": true,
+    "tags": [
+      "corporativo",
+      "frete_gratis",
+      "home_office"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.41,
+      "altura_cm": 60.7,
+      "largura_cm": 129.3,
+      "profundidade_cm": 69.8
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-022",
+    "nome_produto": "Mesa Regulagem Eletrica",
+    "categoria": "Moveis",
+    "preco_unitario": 2499.0,
+    "ativo": true,
+    "tags": [
+      "mais_vendido",
+      "bivolt"
+    ],
+    "dimensoes": {
+      "peso_kg": 8.29,
+      "altura_cm": 66.5,
+      "largura_cm": 127.0,
+      "profundidade_cm": 5.1
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-023",
+    "nome_produto": "Estante Modular 5 Prateleiras",
+    "categoria": "Moveis",
+    "preco_unitario": 549.9,
+    "ativo": true,
+    "tags": [
+      "gamer",
+      "bivolt"
+    ],
+    "dimensoes": {
+      "peso_kg": 8.05,
+      "altura_cm": 24.7,
+      "largura_cm": 60.6,
+      "profundidade_cm": 48.4
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-024",
+    "nome_produto": "Gaveteiro com Rodinhas",
+    "categoria": "Moveis",
+    "preco_unitario": 419.0,
+    "ativo": true,
+    "tags": [
+      "lancamento"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.6,
+      "altura_cm": 83.0,
+      "largura_cm": 88.7,
+      "profundidade_cm": 18.4
+    },
+    "fornecedor": {
+      "nome": "Pacific Electronics",
+      "pais": "Estados Unidos"
+    }
+  },
+  {
+    "id_produto": "PRD-025",
+    "nome_produto": "Suporte Articulado Monitor",
+    "categoria": "Moveis",
+    "preco_unitario": 229.9,
+    "ativo": true,
+    "tags": [
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 8.61,
+      "altura_cm": 25.6,
+      "largura_cm": 39.5,
+      "profundidade_cm": 2.6
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-026",
+    "nome_produto": "Apoio Ergonomico para Pes",
+    "categoria": "Moveis",
+    "preco_unitario": 119.9,
+    "ativo": true,
+    "tags": [
+      "bivolt",
+      "lancamento"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.51,
+      "altura_cm": 89.9,
+      "largura_cm": 138.3,
+      "profundidade_cm": 22.3
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-027",
+    "nome_produto": "Luminaria LED Articulada",
+    "categoria": "Escritorio",
+    "preco_unitario": 139.9,
+    "ativo": true,
+    "tags": [
+      "home_office",
+      "corporativo",
+      "sustentavel"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.25,
+      "altura_cm": 35.0,
+      "largura_cm": 39.1,
+      "profundidade_cm": 5.0
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-028",
+    "nome_produto": "Quadro Branco Magnetico",
+    "categoria": "Escritorio",
+    "preco_unitario": 189.0,
+    "ativo": true,
+    "tags": [],
+    "dimensoes": {
+      "peso_kg": 2.24,
+      "altura_cm": 21.0,
+      "largura_cm": 44.7,
+      "profundidade_cm": 10.3
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-029",
+    "nome_produto": "Organizador de Cabos",
+    "categoria": "Escritorio",
+    "preco_unitario": 49.9,
+    "ativo": true,
+    "tags": [
+      "frete_gratis",
+      "bivolt"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.47,
+      "altura_cm": 26.6,
+      "largura_cm": 38.3,
+      "profundidade_cm": 27.3
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-030",
+    "nome_produto": "Kit Canetas Tecnicas",
+    "categoria": "Escritorio",
+    "preco_unitario": 64.9,
+    "ativo": true,
+    "tags": [
+      "gamer",
+      "promocao",
+      "bivolt"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.84,
+      "altura_cm": 10.3,
+      "largura_cm": 35.2,
+      "profundidade_cm": 23.5
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-031",
+    "nome_produto": "Caderno Inteligente A4",
+    "categoria": "Escritorio",
+    "preco_unitario": 89.9,
+    "ativo": true,
+    "tags": [
+      "mais_vendido",
+      "frete_gratis",
+      "lancamento"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.03,
+      "altura_cm": 3.1,
+      "largura_cm": 19.6,
+      "profundidade_cm": 5.7
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-032",
+    "nome_produto": "Fragmentadora de Papel",
+    "categoria": "Escritorio",
+    "preco_unitario": 459.0,
+    "ativo": false,
+    "tags": [
+      "sustentavel",
+      "lancamento"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.88,
+      "altura_cm": 28.0,
+      "largura_cm": 40.1,
+      "profundidade_cm": 12.2
+    },
+    "fornecedor": {
+      "nome": "Pacific Electronics",
+      "pais": "Estados Unidos"
+    }
+  },
+  {
+    "id_produto": "PRD-033",
+    "nome_produto": "Impressora Multifuncional Wi-Fi",
+    "categoria": "Escritorio",
+    "preco_unitario": 999.0,
+    "ativo": true,
+    "tags": [
+      "lancamento",
+      "home_office"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.49,
+      "altura_cm": 33.2,
+      "largura_cm": 43.7,
+      "profundidade_cm": 10.3
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-034",
+    "nome_produto": "Calculadora Cientifica",
+    "categoria": "Escritorio",
+    "preco_unitario": 95.0,
+    "ativo": true,
+    "tags": [
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.66,
+      "altura_cm": 6.6,
+      "largura_cm": 43.7,
+      "profundidade_cm": 26.1
+    },
+    "fornecedor": {
+      "nome": "Nordic Design Supply",
+      "pais": "Alemanha"
+    }
+  },
+  {
+    "id_produto": "PRD-035",
+    "nome_produto": "Mochila Executiva Impermeavel",
+    "categoria": "Acessorios",
+    "preco_unitario": 279.9,
+    "ativo": true,
+    "tags": [
+      "gamer",
+      "mais_vendido",
+      "sustentavel"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.59,
+      "altura_cm": 10.7,
+      "largura_cm": 9.9,
+      "profundidade_cm": 12.3
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-036",
+    "nome_produto": "Capa Neoprene Notebook 15",
+    "categoria": "Acessorios",
+    "preco_unitario": 69.9,
+    "ativo": true,
+    "tags": [
+      "sustentavel",
+      "gamer",
+      "frete_gratis"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.61,
+      "altura_cm": 17.6,
+      "largura_cm": 29.8,
+      "profundidade_cm": 28.4
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-037",
+    "nome_produto": "Carregador GaN 65W",
+    "categoria": "Acessorios",
+    "preco_unitario": 189.9,
+    "ativo": true,
+    "tags": null,
+    "dimensoes": {
+      "peso_kg": 3.49,
+      "altura_cm": 9.3,
+      "largura_cm": 7.5,
+      "profundidade_cm": 25.1
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-038",
+    "nome_produto": "Cabo USB-C 2m Trancado",
+    "categoria": "Acessorios",
+    "preco_unitario": 45.9,
+    "ativo": true,
+    "tags": [
+      "sustentavel",
+      "mais_vendido",
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.32,
+      "altura_cm": 3.2,
+      "largura_cm": 44.8,
+      "profundidade_cm": 5.3
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  },
+  {
+    "id_produto": "PRD-039",
+    "nome_produto": "Power Bank 20000mAh",
+    "categoria": "Acessorios",
+    "preco_unitario": 229.0,
+    "ativo": true,
+    "tags": [
+      "lancamento",
+      "sustentavel",
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.5,
+      "altura_cm": 33.3,
+      "largura_cm": 32.9,
+      "profundidade_cm": 17.1
+    },
+    "fornecedor": {
+      "nome": "Pacific Electronics",
+      "pais": "Estados Unidos"
+    }
+  },
+  {
+    "id_produto": "PRD-040",
+    "nome_produto": "Filtro de Linha 8 Tomadas",
+    "categoria": "Acessorios",
+    "preco_unitario": 79.0,
+    "ativo": true,
+    "tags": [
+      "lancamento",
+      "sustentavel",
+      "gamer"
+    ],
+    "dimensoes": {
+      "peso_kg": 0.51,
+      "altura_cm": 18.1,
+      "largura_cm": 21.3,
+      "profundidade_cm": 28.6
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-041",
+    "nome_produto": "Suporte Dobravel Notebook",
+    "categoria": "Acessorios",
+    "preco_unitario": 99.9,
+    "ativo": true,
+    "tags": [
+      "gamer",
+      "promocao",
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.77,
+      "altura_cm": 9.8,
+      "largura_cm": 19.5,
+      "profundidade_cm": 29.5
+    },
+    "fornecedor": {
+      "nome": "ErgoOffice Ltda",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-042",
+    "nome_produto": "SSD Externo 1TB USB-C",
+    "categoria": "Acessorios",
+    "preco_unitario": 549.0,
+    "ativo": true,
+    "tags": [
+      "gamer",
+      "frete_gratis",
+      "promocao"
+    ],
+    "dimensoes": {
+      "peso_kg": 1.16,
+      "altura_cm": 34.0,
+      "largura_cm": 43.0,
+      "profundidade_cm": 25.1
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-043",
+    "nome_produto": "Pen Drive 128GB Metal",
+    "categoria": "Acessorios",
+    "preco_unitario": 59.9,
+    "ativo": true,
+    "tags": [
+      "promocao",
+      "frete_gratis",
+      "corporativo"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.02,
+      "altura_cm": 10.0,
+      "largura_cm": 10.0,
+      "profundidade_cm": 17.8
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-044",
+    "nome_produto": "Adaptador HDMI para USB-C",
+    "categoria": "Acessorios",
+    "preco_unitario": 84.9,
+    "ativo": false,
+    "tags": [
+      "promocao",
+      "bivolt",
+      "sustentavel"
+    ],
+    "dimensoes": {
+      "peso_kg": 3.32,
+      "altura_cm": 12.8,
+      "largura_cm": 10.9,
+      "profundidade_cm": 27.2
+    },
+    "fornecedor": {
+      "nome": "TechBrasil Distribuicao",
+      "pais": "Brasil"
+    }
+  },
+  {
+    "id_produto": "PRD-045",
+    "nome_produto": "Kit Limpeza de Telas",
+    "categoria": "Acessorios",
+    "preco_unitario": 39.9,
+    "ativo": true,
+    "tags": [
+      "lancamento",
+      "bivolt"
+    ],
+    "dimensoes": {
+      "peso_kg": 2.12,
+      "altura_cm": 28.4,
+      "largura_cm": 9.4,
+      "profundidade_cm": 26.3
+    },
+    "fornecedor": {
+      "nome": "GlobalParts Asia",
+      "pais": "China"
+    }
+  }
+]

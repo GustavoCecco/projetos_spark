@@ -1,0 +1,2359 @@
+[
+  {
+    "file": "ABC_SEGMENT_v22.csv",
+    "table": "abc_segment",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 267,
+    "columns": [
+      {
+        "name": "abc_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 267,
+        "nulls": 0,
+        "distinct_count": 267,
+        "is_unique": true,
+        "min": "1",
+        "max": "267",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "product_id",
+        "position": 2,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 267,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": false,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "period_start",
+        "position": 3,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 267,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": false,
+        "min": "2025-01-01",
+        "max": "2025-12-01",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-01",
+          "2025-02-01",
+          "2025-03-01",
+          "2025-06-01",
+          "2025-07-01"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "period_end",
+        "position": 4,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 267,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": false,
+        "min": "2025-01-31",
+        "max": "2025-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-31",
+          "2025-02-28",
+          "2025-05-31",
+          "2025-06-30",
+          "2025-11-30"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "abc_class",
+        "position": 5,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 267,
+        "nulls": 0,
+        "distinct_count": 3,
+        "is_unique": false,
+        "min": "A",
+        "max": "C",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "B",
+          "C",
+          "A"
+        ],
+        "low_cardinality_values": [
+          "A",
+          "B",
+          "C"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "abc_id"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": [
+      {
+        "column": "product_id",
+        "references": "product.product_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      }
+    ]
+  },
+  {
+    "file": "CALENDAR.csv",
+    "table": "calendar",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 1096,
+    "columns": [
+      {
+        "name": "date",
+        "position": 1,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 1096,
+        "nulls": 0,
+        "distinct_count": 1096,
+        "is_unique": true,
+        "min": "2024-01-01",
+        "max": "2026-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2024-01-01",
+          "2024-01-02",
+          "2024-01-03",
+          "2024-01-04",
+          "2024-01-05"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "dow",
+        "position": 2,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 1096,
+        "nulls": 0,
+        "distinct_count": 7,
+        "is_unique": false,
+        "min": "0",
+        "max": "6",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "week_of_year",
+        "position": 3,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 1096,
+        "nulls": 0,
+        "distinct_count": 53,
+        "is_unique": false,
+        "min": "1",
+        "max": "53",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "month",
+        "position": 4,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 1096,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": false,
+        "min": "1",
+        "max": "12",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "is_weekend",
+        "position": 5,
+        "inferred_type": "boolean",
+        "postgres_type": "BOOLEAN",
+        "spark_type": "BooleanType()",
+        "non_null": 1096,
+        "nulls": 0,
+        "distinct_count": 2,
+        "is_unique": false,
+        "min": "false",
+        "max": "true",
+        "max_len": 5,
+        "max_scale": null,
+        "samples": [
+          "false",
+          "true"
+        ],
+        "low_cardinality_values": [
+          "false",
+          "true"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "date"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": []
+  },
+  {
+    "file": "CUSTOMER_COMPANY.csv",
+    "table": "customer_company",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 120,
+    "columns": [
+      {
+        "name": "customer_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": true,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "customer_city",
+        "position": 2,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 5,
+        "is_unique": false,
+        "min": "Ankara",
+        "max": "Izmir",
+        "max_len": 8,
+        "max_scale": null,
+        "samples": [
+          "Istanbul",
+          "Izmir",
+          "Ankara",
+          "Antalya",
+          "Bursa"
+        ],
+        "low_cardinality_values": [
+          "Ankara",
+          "Antalya",
+          "Bursa",
+          "Istanbul",
+          "Izmir"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "customer_name",
+        "position": 3,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(48)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": true,
+        "min": "Customer_Corp_1",
+        "max": "Customer_Corp_99",
+        "max_len": 17,
+        "max_scale": null,
+        "samples": [
+          "Customer_Corp_1",
+          "Customer_Corp_2",
+          "Customer_Corp_3",
+          "Customer_Corp_4",
+          "Customer_Corp_5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "customer_segment",
+        "position": 4,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 3,
+        "is_unique": false,
+        "min": "Enterprise",
+        "max": "SME",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "Enterprise",
+          "SME",
+          "Key_Account"
+        ],
+        "low_cardinality_values": [
+          "Enterprise",
+          "Key_Account",
+          "SME"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "customer_id",
+      "customer_name"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": []
+  },
+  {
+    "file": "DAILY_STOCK.csv",
+    "table": "daily_stock",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 43800,
+    "columns": [
+      {
+        "name": "product_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 43800,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": false,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "date",
+        "position": 2,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 43800,
+        "nulls": 0,
+        "distinct_count": 365,
+        "is_unique": false,
+        "min": "2025-01-01",
+        "max": "2025-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-03",
+          "2025-01-04",
+          "2025-01-05"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "on_hand_qty",
+        "position": 3,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 43800,
+        "nulls": 0,
+        "distinct_count": 1934,
+        "is_unique": false,
+        "min": "0",
+        "max": "2454",
+        "max_len": 4,
+        "max_scale": null,
+        "samples": [
+          "179",
+          "361",
+          "107",
+          "235",
+          "31"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "in_transit_qty",
+        "position": 4,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 43800,
+        "nulls": 0,
+        "distinct_count": 71,
+        "is_unique": false,
+        "min": "0",
+        "max": "1000",
+        "max_len": 4,
+        "max_scale": null,
+        "samples": [
+          "200",
+          "0",
+          "187",
+          "400",
+          "50"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "reserved_qty",
+        "position": 5,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 43800,
+        "nulls": 0,
+        "distinct_count": 45,
+        "is_unique": false,
+        "min": "0",
+        "max": "57",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "0",
+          "1",
+          "5",
+          "2",
+          "3"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [],
+    "composite_pk_candidate": [
+      "product_id",
+      "date"
+    ],
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": [
+      {
+        "column": "product_id",
+        "references": "product.product_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      }
+    ]
+  },
+  {
+    "file": "PRODUCT.csv",
+    "table": "product",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 120,
+    "columns": [
+      {
+        "name": "product_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": true,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "product_code",
+        "position": 2,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": true,
+        "min": "PRD-0001",
+        "max": "PRD-0120",
+        "max_len": 8,
+        "max_scale": null,
+        "samples": [
+          "PRD-0001",
+          "PRD-0002",
+          "PRD-0003",
+          "PRD-0004",
+          "PRD-0005"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "product_name",
+        "position": 3,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(48)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": true,
+        "min": "Product_CAT_01_1",
+        "max": "Product_CAT_30_120",
+        "max_len": 18,
+        "max_scale": null,
+        "samples": [
+          "Product_CAT_01_1",
+          "Product_CAT_01_2",
+          "Product_CAT_01_3",
+          "Product_CAT_01_4",
+          "Product_CAT_02_5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "category",
+        "position": 4,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 30,
+        "is_unique": false,
+        "min": "CAT_01",
+        "max": "CAT_30",
+        "max_len": 6,
+        "max_scale": null,
+        "samples": [
+          "CAT_01",
+          "CAT_02",
+          "CAT_03",
+          "CAT_04",
+          "CAT_05"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "uom",
+        "position": 5,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 2,
+        "is_unique": false,
+        "min": "EA",
+        "max": "KG",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "EA",
+          "KG"
+        ],
+        "low_cardinality_values": [
+          "EA",
+          "KG"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "is_active",
+        "position": 6,
+        "inferred_type": "boolean",
+        "postgres_type": "BOOLEAN",
+        "spark_type": "BooleanType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 2,
+        "is_unique": false,
+        "min": "False",
+        "max": "True",
+        "max_len": 5,
+        "max_scale": null,
+        "samples": [
+          "True",
+          "False"
+        ],
+        "low_cardinality_values": [
+          "False",
+          "True"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "pro_currency",
+        "position": 7,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 3,
+        "is_unique": false,
+        "min": "EUR",
+        "max": "USD",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "EUR",
+          "TRY",
+          "USD"
+        ],
+        "low_cardinality_values": [
+          "EUR",
+          "TRY",
+          "USD"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "base_price",
+        "position": 8,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": true,
+        "min": "51.6",
+        "max": "492.91",
+        "max_len": 6,
+        "max_scale": 2,
+        "samples": [
+          "92.45",
+          "492.87",
+          "291.33",
+          "94.06",
+          "124.84"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "base_cost",
+        "position": 9,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 119,
+        "is_unique": false,
+        "min": "37.28",
+        "max": "379.59",
+        "max_len": 6,
+        "max_scale": 2,
+        "samples": [
+          "66.08",
+          "283.21",
+          "170.44",
+          "67.07",
+          "83.82"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "holding_cost_rate",
+        "position": 10,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 120,
+        "nulls": 0,
+        "distinct_count": 17,
+        "is_unique": false,
+        "min": "0.15",
+        "max": "0.35",
+        "max_len": 4,
+        "max_scale": 2,
+        "samples": [
+          "0.19",
+          "0.18",
+          "0.2",
+          "0.15",
+          "0.17"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "product_id",
+      "product_code",
+      "product_name"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": []
+  },
+  {
+    "file": "PRODUCT_SUPPLIER.csv",
+    "table": "product_supplier",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 306,
+    "columns": [
+      {
+        "name": "product_supplier_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 306,
+        "nulls": 0,
+        "distinct_count": 306,
+        "is_unique": true,
+        "min": "1",
+        "max": "306",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "product_id",
+        "position": 2,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 306,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": false,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "supplier_id",
+        "position": 3,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 306,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": false,
+        "min": "1",
+        "max": "12",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "12",
+          "6",
+          "11",
+          "2",
+          "7"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "is_primary",
+        "position": 4,
+        "inferred_type": "boolean",
+        "postgres_type": "BOOLEAN",
+        "spark_type": "BooleanType()",
+        "non_null": 306,
+        "nulls": 0,
+        "distinct_count": 2,
+        "is_unique": false,
+        "min": "False",
+        "max": "True",
+        "max_len": 5,
+        "max_scale": null,
+        "samples": [
+          "True",
+          "False"
+        ],
+        "low_cardinality_values": [
+          "False",
+          "True"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "min_order_qty",
+        "position": 5,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 306,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": false,
+        "min": "50",
+        "max": "500",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "100",
+          "50",
+          "200",
+          "500"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "product_supplier_id"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": [
+      {
+        "column": "product_id",
+        "references": "product.product_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      },
+      {
+        "column": "supplier_id",
+        "references": "supplier.supplier_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      }
+    ]
+  },
+  {
+    "file": "PURCHASING.csv",
+    "table": "purchasing",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 3159,
+    "columns": [
+      {
+        "name": "po_line_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 3159,
+        "is_unique": true,
+        "min": "1",
+        "max": "3159",
+        "max_len": 4,
+        "max_scale": null,
+        "samples": [
+          "8",
+          "23",
+          "25",
+          "26",
+          "27"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "product_id",
+        "position": 2,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": false,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "13",
+          "50",
+          "52",
+          "55",
+          "56"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "supplier_id",
+        "position": 3,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": false,
+        "min": "1",
+        "max": "12",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "5",
+          "3",
+          "7",
+          "8",
+          "2"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "route_id",
+        "position": 4,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 28,
+        "is_unique": false,
+        "min": "1",
+        "max": "28",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "12",
+          "7",
+          "16",
+          "17",
+          "8"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "order_date",
+        "position": 5,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 366,
+        "is_unique": false,
+        "min": "2024-12-17",
+        "max": "2025-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2024-12-17",
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-03",
+          "2025-01-04"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "receipt_date",
+        "position": 6,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 388,
+        "is_unique": false,
+        "min": "2025-01-03",
+        "max": "2026-01-30",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-03",
+          "2025-01-04",
+          "2025-01-05",
+          "2025-01-06",
+          "2025-01-07"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "qty_ordered",
+        "position": 7,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 25,
+        "is_unique": false,
+        "min": "50",
+        "max": "1000",
+        "max_len": 4,
+        "max_scale": null,
+        "samples": [
+          "1000",
+          "400",
+          "100",
+          "200",
+          "88"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "qty_received",
+        "position": 8,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 117,
+        "is_unique": false,
+        "min": "25",
+        "max": "1000",
+        "max_len": 4,
+        "max_scale": null,
+        "samples": [
+          "1000",
+          "400",
+          "100",
+          "200",
+          "88"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "unit_cost",
+        "position": 9,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 3003,
+        "is_unique": false,
+        "min": "34.34",
+        "max": "722.67",
+        "max_len": 6,
+        "max_scale": 2,
+        "samples": [
+          "89.93",
+          "198.9",
+          "284.19",
+          "88.08",
+          "242.81"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "purch_currency",
+        "position": 10,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 3159,
+        "nulls": 0,
+        "distinct_count": 1,
+        "is_unique": false,
+        "min": "USD",
+        "max": "USD",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "USD"
+        ],
+        "low_cardinality_values": [
+          "USD"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "po_line_id"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": [
+      {
+        "column": "product_id",
+        "references": "product.product_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      },
+      {
+        "column": "supplier_id",
+        "references": "supplier.supplier_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      },
+      {
+        "column": "route_id",
+        "references": "supply_route.route_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      }
+    ]
+  },
+  {
+    "file": "SALES.csv",
+    "table": "sales",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 42204,
+    "columns": [
+      {
+        "name": "sales_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 42204,
+        "is_unique": true,
+        "min": "1",
+        "max": "42204",
+        "max_len": 5,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "product_id",
+        "position": 2,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": false,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "customer_id",
+        "position": 3,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 120,
+        "is_unique": false,
+        "min": "1",
+        "max": "120",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "50",
+          "109",
+          "35",
+          "25",
+          "62"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "channel_id",
+        "position": 4,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": false,
+        "min": "1",
+        "max": "4",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "2",
+          "4",
+          "1",
+          "3"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "order_date",
+        "position": 5,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 365,
+        "is_unique": false,
+        "min": "2025-01-01",
+        "max": "2025-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-03",
+          "2025-01-04",
+          "2025-01-05"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "qty",
+        "position": 6,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 52,
+        "is_unique": false,
+        "min": "1",
+        "max": "72",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "3",
+          "11",
+          "10",
+          "5",
+          "7"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "unit_price",
+        "position": 7,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 27035,
+        "is_unique": false,
+        "min": "46.45",
+        "max": "542.15",
+        "max_len": 6,
+        "max_scale": 2,
+        "samples": [
+          "93.51",
+          "507.33",
+          "310.52",
+          "85.4",
+          "129.12"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "discount_rate",
+        "position": 8,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(19,10)",
+        "spark_type": "DecimalType(18,6)",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 42124,
+        "is_unique": false,
+        "min": "0.0000012804107066166638",
+        "max": "0.4944614472070819",
+        "max_len": 22,
+        "max_scale": 16,
+        "samples": [
+          "0.1124771899173818",
+          "0.0485717032179171",
+          "0.0742154987044095",
+          "0.0754335949922679",
+          "0.160930123570109"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "sale_currency",
+        "position": 9,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 42204,
+        "nulls": 0,
+        "distinct_count": 3,
+        "is_unique": false,
+        "min": "EUR",
+        "max": "USD",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "EUR",
+          "TRY",
+          "USD"
+        ],
+        "low_cardinality_values": [
+          "EUR",
+          "TRY",
+          "USD"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "sales_id"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": [
+      {
+        "column": "product_id",
+        "references": "product.product_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      },
+      {
+        "column": "customer_id",
+        "references": "customer_company.customer_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      },
+      {
+        "column": "channel_id",
+        "references": "sales_channel.channel_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      }
+    ]
+  },
+  {
+    "file": "SALES_CHANNEL.csv",
+    "table": "sales_channel",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 4,
+    "columns": [
+      {
+        "name": "channel_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 4,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": true,
+        "min": "1",
+        "max": "4",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "channel_name",
+        "position": 2,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 4,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": true,
+        "min": "B2B Express",
+        "max": "Wholesale",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "Online",
+          "Retail",
+          "Wholesale",
+          "B2B Express"
+        ],
+        "low_cardinality_values": [
+          "B2B Express",
+          "Online",
+          "Retail",
+          "Wholesale"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "fulfillment_type",
+        "position": 3,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 4,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": true,
+        "min": "Bulk",
+        "max": "Store-Pickup",
+        "max_len": 12,
+        "max_scale": null,
+        "samples": [
+          "Ship-to-Home",
+          "Store-Pickup",
+          "Bulk",
+          "Priority"
+        ],
+        "low_cardinality_values": [
+          "Bulk",
+          "Priority",
+          "Ship-to-Home",
+          "Store-Pickup"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "ship_mode",
+        "position": 4,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 3,
+        "nulls": 1,
+        "distinct_count": 3,
+        "is_unique": false,
+        "min": "Air",
+        "max": "Truck",
+        "max_len": 7,
+        "max_scale": null,
+        "samples": [
+          "Courier",
+          "Truck",
+          "Air"
+        ],
+        "low_cardinality_values": [
+          "Air",
+          "Courier",
+          "Truck"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "sla_days",
+        "position": 5,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 4,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": true,
+        "min": "0",
+        "max": "7",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "2",
+          "0",
+          "7",
+          "1"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "channel_id",
+      "channel_name",
+      "fulfillment_type",
+      "sla_days"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": []
+  },
+  {
+    "file": "SPECIAL_EVENTS.csv",
+    "table": "special_events",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 153,
+    "columns": [
+      {
+        "name": "event_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 153,
+        "nulls": 0,
+        "distinct_count": 153,
+        "is_unique": true,
+        "min": "1",
+        "max": "153",
+        "max_len": 3,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "date",
+        "position": 2,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 153,
+        "nulls": 0,
+        "distinct_count": 105,
+        "is_unique": false,
+        "min": "2025-01-20",
+        "max": "2025-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-20",
+          "2025-01-21",
+          "2025-01-22",
+          "2025-01-23",
+          "2025-01-24"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "event_name",
+        "position": 3,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(64)",
+        "spark_type": "StringType()",
+        "non_null": 153,
+        "nulls": 0,
+        "distinct_count": 20,
+        "is_unique": false,
+        "min": "Black Friday Week",
+        "max": "Thanksgiving/Black Friday",
+        "max_len": 28,
+        "max_scale": null,
+        "samples": [
+          "Chinese New Year",
+          "Labor Day",
+          "Golden Week",
+          "Singles Day",
+          "Tet Holiday"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "event_type",
+        "position": 4,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(64)",
+        "spark_type": "StringType()",
+        "non_null": 153,
+        "nulls": 0,
+        "distinct_count": 6,
+        "is_unique": false,
+        "min": "HOLIDAY",
+        "max": "REGIONAL_EVENT_BOTTLENECK",
+        "max_len": 26,
+        "max_scale": null,
+        "samples": [
+          "HOLIDAY",
+          "PROMO_LOGISTICS_BOTTLENECK",
+          "LOGISTICS_RESTRICTION",
+          "REGIONAL_EVENT_BOTTLENECK",
+          "HOLIDAY_SHUTDOWN"
+        ],
+        "low_cardinality_values": [
+          "HOLIDAY",
+          "HOLIDAY_SHUTDOWN",
+          "LOGISTICS_RESTRICTION",
+          "PROMO",
+          "PROMO_LOGISTICS_BOTTLENECK",
+          "REGIONAL_EVENT_BOTTLENECK"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "city",
+        "position": 5,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 153,
+        "nulls": 0,
+        "distinct_count": 9,
+        "is_unique": false,
+        "min": "busan",
+        "max": "tokyo",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "ningbo",
+          "ho chi minh",
+          "busan",
+          "tokyo",
+          "stuttgart"
+        ],
+        "low_cardinality_values": [
+          "busan",
+          "california",
+          "ho chi minh",
+          "istanbul",
+          "milano",
+          "munich",
+          "ningbo",
+          "stuttgart",
+          "tokyo"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "impact_level",
+        "position": 6,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 153,
+        "nulls": 0,
+        "distinct_count": 8,
+        "is_unique": false,
+        "min": "0.2",
+        "max": "0.6",
+        "max_len": 4,
+        "max_scale": 2,
+        "samples": [
+          "0.6",
+          "0.3",
+          "0.55",
+          "0.4",
+          "0.25"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "event_id"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": []
+  },
+  {
+    "file": "SUPPLIER.csv",
+    "table": "supplier",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 12,
+    "columns": [
+      {
+        "name": "supplier_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 12,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": true,
+        "min": "1",
+        "max": "12",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "supplier_name",
+        "position": 2,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(48)",
+        "spark_type": "StringType()",
+        "non_null": 12,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": true,
+        "min": "Supplier 10",
+        "max": "Supplier Y (Slow/Chp)",
+        "max_len": 21,
+        "max_scale": null,
+        "samples": [
+          "Supplier X (Fast/Exp)",
+          "Supplier Y (Slow/Chp)",
+          "Supplier 3",
+          "Supplier 4",
+          "Supplier 5"
+        ],
+        "low_cardinality_values": [
+          "Supplier 10",
+          "Supplier 11",
+          "Supplier 12",
+          "Supplier 3",
+          "Supplier 4",
+          "Supplier 5",
+          "Supplier 6",
+          "Supplier 7",
+          "Supplier 8",
+          "Supplier 9",
+          "Supplier X (Fast/Exp)",
+          "Supplier Y (Slow/Chp)"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "supplier_city",
+        "position": 3,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 12,
+        "nulls": 0,
+        "distinct_count": 9,
+        "is_unique": false,
+        "min": "busan",
+        "max": "tokyo",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "ningbo",
+          "ho chi minh",
+          "busan",
+          "tokyo",
+          "stuttgart"
+        ],
+        "low_cardinality_values": [
+          "busan",
+          "california",
+          "ho chi minh",
+          "istanbul",
+          "milano",
+          "munich",
+          "ningbo",
+          "stuttgart",
+          "tokyo"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "supplier_country",
+        "position": 4,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 12,
+        "nulls": 0,
+        "distinct_count": 8,
+        "is_unique": false,
+        "min": "China",
+        "max": "Vietnam",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "China",
+          "Vietnam",
+          "South Korea",
+          "Japan",
+          "Germany"
+        ],
+        "low_cardinality_values": [
+          "China",
+          "Germany",
+          "Italy",
+          "Japan",
+          "South Korea",
+          "Turkey",
+          "USA",
+          "Vietnam"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "is_active",
+        "position": 5,
+        "inferred_type": "boolean",
+        "postgres_type": "BOOLEAN",
+        "spark_type": "BooleanType()",
+        "non_null": 12,
+        "nulls": 0,
+        "distinct_count": 1,
+        "is_unique": false,
+        "min": "True",
+        "max": "True",
+        "max_len": 4,
+        "max_scale": null,
+        "samples": [
+          "True"
+        ],
+        "low_cardinality_values": [
+          "True"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "supplier_id",
+      "supplier_name"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": []
+  },
+  {
+    "file": "SUPPLY_ROUTE.csv",
+    "table": "supply_route",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 28,
+    "columns": [
+      {
+        "name": "route_id",
+        "position": 1,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 28,
+        "is_unique": true,
+        "min": "1",
+        "max": "28",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "supplier_id",
+        "position": 2,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 12,
+        "is_unique": false,
+        "min": "1",
+        "max": "12",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "origin_city",
+        "position": 3,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 9,
+        "is_unique": false,
+        "min": "busan",
+        "max": "tokyo",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "ningbo",
+          "ho chi minh",
+          "busan",
+          "tokyo",
+          "stuttgart"
+        ],
+        "low_cardinality_values": [
+          "busan",
+          "california",
+          "ho chi minh",
+          "istanbul",
+          "milano",
+          "munich",
+          "ningbo",
+          "stuttgart",
+          "tokyo"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "destination_city",
+        "position": 4,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 1,
+        "is_unique": false,
+        "min": "istanbul",
+        "max": "istanbul",
+        "max_len": 8,
+        "max_scale": null,
+        "samples": [
+          "istanbul"
+        ],
+        "low_cardinality_values": [
+          "istanbul"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "transport_mode",
+        "position": 5,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(16)",
+        "spark_type": "StringType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 4,
+        "is_unique": false,
+        "min": "air",
+        "max": "truck",
+        "max_len": 5,
+        "max_scale": null,
+        "samples": [
+          "truck",
+          "sea",
+          "rail",
+          "air"
+        ],
+        "low_cardinality_values": [
+          "air",
+          "rail",
+          "sea",
+          "truck"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "lead_time_mean_days",
+        "position": 6,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 15,
+        "is_unique": false,
+        "min": "1",
+        "max": "34",
+        "max_len": 2,
+        "max_scale": null,
+        "samples": [
+          "2",
+          "13",
+          "12",
+          "11",
+          "3"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "lead_time_std_days",
+        "position": 7,
+        "inferred_type": "integer",
+        "postgres_type": "INTEGER",
+        "spark_type": "IntegerType()",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 5,
+        "is_unique": false,
+        "min": "1",
+        "max": "5",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "1",
+          "5",
+          "4",
+          "3",
+          "2"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "shipment_cost",
+        "position": 8,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 28,
+        "nulls": 0,
+        "distinct_count": 28,
+        "is_unique": true,
+        "min": "250.48",
+        "max": "2952.31",
+        "max_len": 7,
+        "max_scale": 2,
+        "samples": [
+          "1041.08",
+          "487.77",
+          "1078.13",
+          "307.91",
+          "1516.93"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [
+      "route_id"
+    ],
+    "composite_pk_candidate": null,
+    "bad_rows": 0,
+    "embedded_segments": [],
+    "fk_candidates": [
+      {
+        "column": "supplier_id",
+        "references": "supplier.supplier_id",
+        "orphan_distinct_values": 0,
+        "orphan_examples": []
+      }
+    ]
+  },
+  {
+    "file": "WEATHER_CLEAN.csv",
+    "table": "weather_clean",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "row_count": 3285,
+    "columns": [
+      {
+        "name": "date",
+        "position": 1,
+        "inferred_type": "date",
+        "postgres_type": "DATE",
+        "spark_type": "DateType()",
+        "non_null": 3285,
+        "nulls": 0,
+        "distinct_count": 365,
+        "is_unique": false,
+        "min": "2025-01-01",
+        "max": "2025-12-31",
+        "max_len": 10,
+        "max_scale": null,
+        "samples": [
+          "2025-01-01",
+          "2025-01-02",
+          "2025-01-03",
+          "2025-01-04",
+          "2025-01-05"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "city",
+        "position": 2,
+        "inferred_type": "string",
+        "postgres_type": "VARCHAR(32)",
+        "spark_type": "StringType()",
+        "non_null": 3285,
+        "nulls": 0,
+        "distinct_count": 9,
+        "is_unique": false,
+        "min": "busan",
+        "max": "tokyo",
+        "max_len": 11,
+        "max_scale": null,
+        "samples": [
+          "busan",
+          "california",
+          "ho chi minh",
+          "istanbul",
+          "milano"
+        ],
+        "low_cardinality_values": [
+          "busan",
+          "california",
+          "ho chi minh",
+          "istanbul",
+          "milano",
+          "munich",
+          "ningbo",
+          "stuttgart",
+          "tokyo"
+        ],
+        "whitespace_issues": false
+      },
+      {
+        "name": "temp_c",
+        "position": 3,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 3285,
+        "nulls": 0,
+        "distinct_count": 512,
+        "is_unique": false,
+        "min": "-22.0",
+        "max": "33.3",
+        "max_len": 5,
+        "max_scale": 1,
+        "samples": [
+          "3.7",
+          "5.3",
+          "2.2",
+          "1.9",
+          "4.4"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "precip_mm",
+        "position": 4,
+        "inferred_type": "decimal",
+        "postgres_type": "NUMERIC(12,2)",
+        "spark_type": "DecimalType(18,2)",
+        "non_null": 3285,
+        "nulls": 0,
+        "distinct_count": 419,
+        "is_unique": false,
+        "min": "0.0",
+        "max": "1160.8",
+        "max_len": 6,
+        "max_scale": 1,
+        "samples": [
+          "0.0",
+          "0.5",
+          "6.9",
+          "21.2",
+          "13.2"
+        ],
+        "low_cardinality_values": null,
+        "whitespace_issues": false
+      },
+      {
+        "name": "is_extreme",
+        "position": 5,
+        "inferred_type": "boolean",
+        "postgres_type": "BOOLEAN",
+        "spark_type": "BooleanType()",
+        "non_null": 3285,
+        "nulls": 0,
+        "distinct_count": 2,
+        "is_unique": false,
+        "min": "0",
+        "max": "1",
+        "max_len": 1,
+        "max_scale": null,
+        "samples": [
+          "0",
+          "1"
+        ],
+        "low_cardinality_values": [
+          "0",
+          "1"
+        ],
+        "whitespace_issues": false
+      }
+    ],
+    "pk_candidates": [],
+    "composite_pk_candidate": [
+      "city",
+      "date"
+    ],
+    "bad_rows": 0,
+    "embedded_segments": [
+      {
+        "line": 3287,
+        "header": [
+          "abc_id",
+          "product_id",
+          "period_start",
+          "period_end",
+          "abc_class"
+        ],
+        "matches_file": "ABC_SEGMENT_v22.csv",
+        "trailing_rows": 267
+      }
+    ],
+    "fk_candidates": []
+  }
+]

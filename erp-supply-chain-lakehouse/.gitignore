@@ -1,0 +1,15 @@
+# ---- Project-specific data & runtime artefacts ----
+# (Secrets, Python/.venv, Spark and IDE ignores are inherited from the root .gitignore)
+
+# Raw Kaggle dataset + generated Lakehouse layers (never committed)
+data/raw_kaggle/*
+!data/raw_kaggle/.gitkeep
+data/landing/
+data/lakehouse/
+
+# Airflow runtime files
+airflow/logs/
+airflow/plugins/__pycache__/
+airflow.db
+airflow-webserver.pid
+standalone_admin_password.txt

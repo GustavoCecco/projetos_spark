@@ -1,0 +1,121 @@
+id_venda,cliente_nome,categoria_produto,valor_bruto,desconto,data_venda,uf,observacao
+VND-0001,MARIA oliveira,Moveis,N/A,0%,2025-11-01,,
+VND-0002,  joao   SILVA ,,"R$ 1.392,53",,2025-10-10,XX,cliente pediu NF
+VND-0003,MARIA oliveira,Eletronicos,"R$ 588,03",0,2025/09/25,XX,revisar cadastro
+VND-0004,Lucas Pereira,Moveis,N/A,15%,2025/02/21,BA,cliente pediu NF
+VND-0005,rafael lima,Eletronicos,"R$ 881,36",0,08/11/2025,rs,
+VND-0006,  joao   SILVA , PERIFERICOS ,N/A,10%,2025-12-20, mg ,
+VND-0007,ana COSTA,eletronicos,"  R$ 4253,22 ",,24-05-2025, mg ,venda promocional
+VND-0008,MARIA oliveira,eletronicos,"  R$ 1612,07 ",0,2025/08/15,BA,
+VND-0009,  joao   SILVA ,escritorio,3767.91,,2025/07/28,rj,
+VND-0010,  joao   SILVA ,eletronicos,2017.64,0,2025/06/09,RJ,revisar cadastro
+VND-0011,ana COSTA, PERIFERICOS ,"R$ 1.261,24",10%,13-04-2025,PR,revisar cadastro
+VND-0012,ana COSTA, PERIFERICOS ,"R$ 3.158,04",0%,26/08/2025,BA,cliente pediu NF
+VND-0013,  CARLA   souza,eletronicos,"  R$ 4313,41 ",10%,2025-08-17, mg ,venda promocional
+VND-0014,ana COSTA,,"R$ 169,92",,2025-12-19,RJ,venda promocional
+VND-0015,  joao   SILVA ,Moveis,"R$ 1.357,55",0%,2025/04/26,rj,venda promocional
+VND-0016,Lucas Pereira,Acessorios,"R$ 76,60",,30/03/2025, mg ,
+VND-0017,Beatriz Gomes,,"R$ 2.290,98",10%,12-07-2025,XX,
+VND-0018,  CARLA   souza,escritorio,"  R$ 2549,09 ",,2025-10-27,XX,cliente pediu NF
+VND-0019,  CARLA   souza,,"R$ 566,33",10%,2025-05-25, mg ,
+VND-0020,Beatriz Gomes,,"R$ 4.421,02",5%,2025/12/02,RJ,
+VND-0021, Pedro Santos  ,Acessorios,"R$ 4.016,29",10%,17-02-2026,sp,venda promocional
+VND-0022,  joao   SILVA ,escritorio,"R$ 1.310,08",15%,,XX,revisar cadastro
+VND-0023,,Acessorios,"  R$ 3541,21 ",-,2025-04-08,PR,cliente pediu NF
+VND-0024,Lucas Pereira,Eletronicos,4166.74,5%,03-06-2025,BA,
+VND-0025,  CARLA   souza,Acessorios,4008.01,5%,2026-01-15, SP ,
+VND-0026,  CARLA   souza, PERIFERICOS ,"R$ 4.318,09",10%,2025-07-01,XX,
+VND-0027,MARIA oliveira,Moveis,2347.69,0,26-08-2025,RJ,cliente pediu NF
+VND-0028, Pedro Santos  ,eletronicos,"R$ 1.910,90",0%,03-03-2025,RJ,
+VND-0029,  CARLA   souza,,,5%,,rj,revisar cadastro
+VND-0030,  joao   SILVA ,Eletronicos,"R$ 3.136,53",-,11/02/2025,BA,
+VND-0031,MARIA oliveira,eletronicos,863.70,15%,2025/04/18,XX,
+VND-0032,  joao   SILVA ,escritorio,"R$ 2.143,66",0%,21/11/2025,RJ,venda promocional
+VND-0033,ana COSTA,Eletronicos,4419.21,0,,sp,venda promocional
+VND-0034,MARIA oliveira,Moveis,"R$ 3.443,67",5%,2026-01-11,,cliente pediu NF
+VND-0035,,Acessorios,"R$ 4.084,19",10%,2025-06-06,,cliente pediu NF
+VND-0036,, PERIFERICOS ,,10%,2025-09-26,RJ,
+VND-0037,ana COSTA,Acessorios,"  R$ 1157,68 ",5%,20/02/2026,sp,cliente pediu NF
+VND-0038,rafael lima,Acessorios,"  R$ 1836,8 ",0%,2025-09-16, mg ,revisar cadastro
+VND-0039,  joao   SILVA ,Eletronicos,"R$ 2.954,14",0%,01/10/2025, SP ,
+VND-0040,ana COSTA,Acessorios,"R$ 2.724,89",5%,16/08/2025,sp,
+VND-0041, Pedro Santos  ,Moveis,"R$ 3.291,10",0,2025/08/04, SP ,cliente pediu NF
+VND-0042,ana COSTA,escritorio,1424.50,15%,04/01/2026,RJ,revisar cadastro
+VND-0043,Lucas Pereira,eletronicos,"R$ 4.817,88",15%,15-05-2025,sp,cliente pediu NF
+VND-0044,  joao   SILVA ,Eletronicos,"R$ 3.417,52",5%,data_invalida, SP ,
+VND-0045,MARIA oliveira,Acessorios,"R$ 768,05",0,2025/10/21, SP ,
+VND-0046,  joao   SILVA ,Eletronicos,"R$ 4.894,29",15%,2025-11-26,rj,revisar cadastro
+VND-0047,MARIA oliveira,Eletronicos,"  R$ 1805,46 ",15%,21-01-2025,sp,
+VND-0048,Lucas Pereira,Acessorios,"R$ 873,07",15%,2025/03/12, SP ,
+VND-0049,Lucas Pereira,,"R$ 594,48",15%,2026-02-22,rs,venda promocional
+VND-0050, Pedro Santos  ,Acessorios,3224.08,0%,2025/09/02,sp,revisar cadastro
+VND-0051,,eletronicos,"R$ 4.513,68",0,2025-03-23,XX,
+VND-0052, Pedro Santos  ,Moveis,"  R$ 176,63 ",,03/02/2026,BA,
+VND-0053,Beatriz Gomes,,"  R$ 346,3 ",0%,30/07/2025,XX,venda promocional
+VND-0054,Beatriz Gomes,Acessorios,4732.57,0,2025-10-17,XX,
+VND-0055,rafael lima,eletronicos,"R$ 1.256,76",-,2025/08/10,,cliente pediu NF
+VND-0056,,,"R$ 4.627,44",15%,2025-01-28,rj,
+VND-0057,Beatriz Gomes,eletronicos,,0%,20/01/2026,,venda promocional
+VND-0058,,Eletronicos,"R$ 1.190,02",,13/07/2025,BA,
+VND-0059,rafael lima,Moveis,"  R$ 2479,59 ",0%,2025-06-11,sp,cliente pediu NF
+VND-0060,Lucas Pereira,escritorio,"  R$ 481,75 ",0,2025-10-09,,
+VND-0061,ana COSTA,,"R$ 4.706,00",0%,2025/12/02,BA,
+VND-0062,,Eletronicos,"  R$ 2983,76 ",10%,2025/10/14, SP ,revisar cadastro
+VND-0063,Lucas Pereira,escritorio,1712.77,,2025-12-04,,
+VND-0064,rafael lima,Eletronicos,"R$ 4.443,15",,2025-12-26, mg ,cliente pediu NF
+VND-0065,ana COSTA,Acessorios,"R$ 4.607,01",15%,2025-04-11,PR,
+VND-0066,MARIA oliveira,,4589.37,0,23/01/2026,BA,
+VND-0067,Beatriz Gomes,Acessorios,,0%,04/12/2025,sp,cliente pediu NF
+VND-0068, Pedro Santos  ,Acessorios,"R$ 2.408,61",5%,10-08-2025,rj,
+VND-0069,rafael lima,escritorio,"R$ 3.014,28",15%,2025/07/18,RJ,
+VND-0070, Pedro Santos  ,Moveis,"R$ 4.804,97",5%,,XX,venda promocional
+VND-0071,Beatriz Gomes,Acessorios,"R$ 4.178,71",10%,19/01/2026,RJ,
+VND-0072, Pedro Santos  ,Acessorios,"R$ 1.463,20",-,18/04/2025,rj,cliente pediu NF
+VND-0073,Beatriz Gomes,Moveis,"R$ 1.619,50",10%,2025/10/05,XX,cliente pediu NF
+VND-0074,Lucas Pereira,,N/A,0,2025/12/08,rs,revisar cadastro
+VND-0075,  joao   SILVA ,eletronicos,"R$ 159,21",-,07/01/2025, mg ,revisar cadastro
+VND-0076,  joao   SILVA ,Acessorios,"R$ 1.443,72",,2026-02-07, mg ,
+VND-0077,Beatriz Gomes,,"R$ 1.797,92",0,21/01/2026,RJ,venda promocional
+VND-0078,Lucas Pereira,Acessorios,1202.78,,28/11/2025,sp,
+VND-0079,  joao   SILVA ,Eletronicos,"  R$ 3908,57 ",0,18/07/2025, mg ,
+VND-0080,  CARLA   souza,,"R$ 4.264,09",5%,14-11-2025,XX,cliente pediu NF
+VND-0081,,eletronicos,,10%,14/01/2026, SP ,
+VND-0082,Beatriz Gomes, PERIFERICOS ,"R$ 621,62",10%,2025/03/30,rj,
+VND-0083,  joao   SILVA ,eletronicos,"R$ 62,75",5%,27-10-2025,PR,cliente pediu NF
+VND-0084,,,3108.68,10%,2025/01/27,XX,cliente pediu NF
+VND-0085,Beatriz Gomes,Eletronicos,"R$ 3.513,25",5%,2025-07-03,,
+VND-0086,  CARLA   souza, PERIFERICOS ,"R$ 2.017,79",5%,01/08/2025,PR,
+VND-0087,  joao   SILVA ,Eletronicos,"R$ 3.073,85",0,,PR,
+VND-0088,  CARLA   souza,Moveis,"  R$ 3051,34 ",0%,data_invalida, SP ,
+VND-0089,  CARLA   souza,escritorio,N/A,,12/05/2025,,
+VND-0090,MARIA oliveira,Eletronicos,"R$ 4.450,05",0,2025-09-07,rj,revisar cadastro
+VND-0091,ana COSTA,,"R$ 3.116,38",-,03/10/2025,rs,revisar cadastro
+VND-0092,rafael lima,Acessorios,4108.30,-,2025-02-23, SP ,venda promocional
+VND-0093,MARIA oliveira,Eletronicos,"R$ 2.292,09",0%,2025-12-18,rj,revisar cadastro
+VND-0094,rafael lima,Moveis,"R$ 2.860,94",10%,09/05/2025,BA,venda promocional
+VND-0095,  joao   SILVA ,Acessorios,"  R$ 118,02 ",0,27/07/2025,XX,
+VND-0096,Beatriz Gomes,Eletronicos,258.72,10%,2026/01/23, mg ,revisar cadastro
+VND-0097,rafael lima,Moveis,460.17,15%,2025-12-18,sp,
+VND-0098,Beatriz Gomes, PERIFERICOS ,"R$ 705,31",,22/03/2025,rj,
+VND-0099,  CARLA   souza,Eletronicos,4779.77,-,13-12-2025,,revisar cadastro
+VND-0100,Beatriz Gomes,escritorio,"  R$ 240,31 ",15%,2025-10-12, SP ,
+VND-0101,Beatriz Gomes,eletronicos,"R$ 4.475,93",15%,2025/04/18,rj,
+VND-0102,  joao   SILVA ,,"R$ 1.277,23",-,24/04/2025,,
+VND-0103,ana COSTA,Acessorios,"R$ 1.463,56",0%,27/11/2025,XX,
+VND-0104,MARIA oliveira,eletronicos,"R$ 3.334,42",10%,19/06/2025,PR,
+VND-0105,  CARLA   souza,,"  R$ 3276,06 ",5%,2025-08-19,PR,
+VND-0106,rafael lima, PERIFERICOS ,"R$ 1.244,95",-,2025-03-28,PR,
+VND-0107,Lucas Pereira,Moveis,"R$ 4.349,81",10%,2025/12/14,,
+VND-0108, Pedro Santos  ,escritorio,"R$ 437,90",,31/03/2025,RJ,
+VND-0001,MARIA oliveira,Moveis,N/A,0%,2025-11-01,,
+VND-0008,MARIA oliveira,eletronicos,"  R$ 1612,07 ",0,2025/08/15,BA,
+VND-0015,  joao   SILVA ,Moveis,"R$ 1.357,55",0%,2025/04/26,rj,venda promocional
+VND-0022,  joao   SILVA ,escritorio,"R$ 1.310,08",15%,,XX,revisar cadastro
+VND-0036,, PERIFERICOS ,,10%,2025-09-26,RJ,
+VND-0050, Pedro Santos  ,Acessorios,3224.08,0%,2025/09/02,sp,revisar cadastro
+VND-0064,rafael lima,Eletronicos,"R$ 4.443,15",,2025-12-26, mg ,cliente pediu NF
+VND-0078,Lucas Pereira,Acessorios,1202.78,,28/11/2025,sp,
+VND-0004,Lucas Pereira,Moveis,N/A,15%,2025/02/21,BA,registro reenviado
+VND-0019,  CARLA   souza,,"R$ 566,33",10%,2025-05-25, mg ,registro reenviado
+VND-0043,Lucas Pereira,eletronicos,"R$ 4.817,88",15%,15-05-2025,sp,registro reenviado
+VND-0089,  CARLA   souza,escritorio,N/A,,12/05/2025,,registro reenviado

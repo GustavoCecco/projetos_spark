@@ -1,0 +1,170 @@
+# =============================================================================
+# ERP & Supply Chain Lakehouse - local stack
+#   erp-postgres       : PostgreSQL 16 simulating the transactional ERP (erp_db)
+#   airflow-postgres   : Airflow metadata DB (kept separate from the ERP source)
+#   airflow-init       : DB migration + admin user (one-shot)
+#   airflow-webserver  : UI on http://localhost:${AIRFLOW_WEB_PORT:-8080}
+#   airflow-scheduler  : LocalExecutor (tasks run local PySpark/Delta in-container)
+#
+# Usage (from repo root):
+#   docker compose -f docker/docker-compose.yml --env-file .env up -d --build
+# =============================================================================
+name: erp-lakehouse
+
+x-airflow-common: &airflow-common
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile.airflow
+  image: erp-lakehouse/airflow:2.10.5-spark3.5
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment: &airflow-env
+    # ---- Airflow core
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_META_DB_USER:-airflow}:${AIRFLOW_META_DB_PASSWORD:-airflow}@airflow-postgres:5432/${AIRFLOW_META_DB_NAME:-airflow}
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC
+    AIRFLOW__CORE__PARALLELISM: 8
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: 4
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:-change-me-local-only}
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+    # ---- Connections (env-based, no UI clicks needed)
+    AIRFLOW_CONN_ERP_POSTGRES: postgresql://${ERP_DB_USER:-erp_user}:${ERP_DB_PASSWORD:-erp_password}@erp-postgres:5432/${ERP_DB_NAME:-erp_db}
+    AIRFLOW_CONN_DATABRICKS_DEFAULT: '{"conn_type": "databricks", "host": "${DATABRICKS_HOST:-}", "password": "${DATABRICKS_TOKEN:-}"}'
+    # ---- Project settings (read by src/config/settings.py)
+    EXECUTION_MODE: ${EXECUTION_MODE:-local}
+    PROJECT_ROOT: /opt/airflow/project
+    PYTHONPATH: /opt/airflow/project
+    RAW_KAGGLE_DIR: /opt/airflow/project/data/raw_kaggle
+    WMS_LANDING_DIR: /opt/airflow/project/data/landing/wms
+    LAKEHOUSE_DIR: /opt/airflow/project/data/lakehouse
+    REPLAY_START_DATE: ${REPLAY_START_DATE:-2024-12-17}
+    REPLAY_END_DATE: ${REPLAY_END_DATE:-2026-01-30}
+    ERP_DB_HOST: erp-postgres
+    ERP_DB_PORT: 5432
+    ERP_DB_NAME: ${ERP_DB_NAME:-erp_db}
+    ERP_DB_USER: ${ERP_DB_USER:-erp_user}
+    ERP_DB_PASSWORD: ${ERP_DB_PASSWORD:-erp_password}
+    ERP_DB_SCHEMA: ${ERP_DB_SCHEMA:-erp}
+    DQ_INVALID_RATE_THRESHOLD: ${DQ_INVALID_RATE_THRESHOLD:-0.10}
+    PII_HASH_SALT: ${PII_HASH_SALT:-change-me-local-salt}
+    DATABRICKS_HOST: ${DATABRICKS_HOST:-}
+    DATABRICKS_TOKEN: ${DATABRICKS_TOKEN:-}
+    DATABRICKS_CATALOG: ${DATABRICKS_CATALOG:-erp_lakehouse}
+    DATABRICKS_LANDING_SCHEMA: ${DATABRICKS_LANDING_SCHEMA:-landing}
+    DATABRICKS_VOLUME: ${DATABRICKS_VOLUME:-raw_files}
+    DATABRICKS_JOB_ID: ${DATABRICKS_JOB_ID:-}
+    # ---- Local Spark sizing inside the scheduler container
+    SPARK_DRIVER_MEMORY: 2g
+  volumes:
+    - ../airflow/dags:/opt/airflow/dags
+    - airflow-logs:/opt/airflow/logs
+    - ../src:/opt/airflow/project/src
+    - ../data:/opt/airflow/project/data
+    - ../pyproject.toml:/opt/airflow/project/pyproject.toml:ro
+  depends_on: &airflow-depends-on
+    airflow-postgres:
+      condition: service_healthy
+    erp-postgres:
+      condition: service_healthy
+
+services:
+  # ---------------------------------------------------------------------------
+  erp-postgres:
+    image: postgres:16-alpine
+    container_name: erp-postgres
+    environment:
+      POSTGRES_DB: ${ERP_DB_NAME:-erp_db}
+      POSTGRES_USER: ${ERP_DB_USER:-erp_user}
+      POSTGRES_PASSWORD: ${ERP_DB_PASSWORD:-erp_password}
+      TZ: UTC
+    ports:
+      - "${ERP_DB_PORT:-5433}:5432"
+    volumes:
+      - erp-pgdata:/var/lib/postgresql/data
+      # Runs once, on first start with an empty volume (`make reset` to re-run)
+      - ../src/replay/init_erp_schema.sql:/docker-entrypoint-initdb.d/01_init_erp_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  airflow-postgres:
+    image: postgres:16-alpine
+    container_name: airflow-postgres
+    environment:
+      POSTGRES_DB: ${AIRFLOW_META_DB_NAME:-airflow}
+      POSTGRES_USER: ${AIRFLOW_META_DB_USER:-airflow}
+      POSTGRES_PASSWORD: ${AIRFLOW_META_DB_PASSWORD:-airflow}
+    volumes:
+      - airflow-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  airflow-init:
+    <<: *airflow-common
+    container_name: airflow-init
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/airflow/project/data/landing /opt/airflow/project/data/lakehouse
+        exec /entrypoint airflow version
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
+    restart: "no"
+
+  # ---------------------------------------------------------------------------
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow-webserver
+    command: webserver
+    ports:
+      - "${AIRFLOW_WEB_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      <<: *airflow-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow-scheduler
+    command: scheduler
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      <<: *airflow-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  erp-pgdata:
+  airflow-pgdata:
+  airflow-logs:

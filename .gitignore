@@ -1,0 +1,32 @@
+# ---- Secrets ----
+.env
+*.pem
+.databrickscfg
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Spark / Delta local artefacts ----
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# ---- Archives ----
+*.zip
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

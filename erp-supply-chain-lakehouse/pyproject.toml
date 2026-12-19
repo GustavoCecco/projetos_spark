@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erp-supply-chain-lakehouse"
+version = "0.1.0"
+description = "ERP & Supply Chain Medallion Lakehouse (PySpark + Delta Lake + Airflow + Databricks Serverless)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    # Processing (Spark DataFrame API / Spark SQL only -> Spark Connect compatible)
+    "pyspark==3.5.3",
+    "delta-spark==3.2.1",
+    # ERP replay & extraction
+    "psycopg2-binary>=2.9.9",
+    "SQLAlchemy>=2.0,<2.1",
+    "pandas>=2.1",
+    "pyarrow>=14.0",
+    # Databricks mode (UC Volume upload + Jobs API)
+    "databricks-sdk>=0.30",
+    # Config
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "chispa>=0.10",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data", "docs", "airflow/logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "N"]
+ignore = ["E501"]  # handled by formatter
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q"
+filterwarnings = ["ignore::DeprecationWarning"]
