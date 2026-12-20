@@ -677,13 +677,15 @@ def transform_silver_batch(
     # 4. Persist Quarantine & DQ Audit Metrics (idempotent replaceWhere)
     # ------------------------------------------------------------------
     replace_where = f"_ref_date = '{ref_date}'"
+    # Use bound method dispatch (`a.unionByName(b)`) rather than `DataFrame.unionByName`
+    # so Spark Connect DataFrames on Databricks Serverless do not hit classic JVM `_jdf`.
     quarantine_union = (
-        reduce(DataFrame.unionByName, [r.quarantine_df for r in dq_results])
+        reduce(lambda a, b: a.unionByName(b), [r.quarantine_df for r in dq_results])
         if dq_results
         else spark.createDataFrame([], schema=QUARANTINE_SCHEMA)
     )
     metrics_union = (
-        reduce(DataFrame.unionByName, [r.metrics_df for r in dq_results])
+        reduce(lambda a, b: a.unionByName(b), [r.metrics_df for r in dq_results])
         if dq_results
         else spark.createDataFrame([], schema=DQ_METRICS_SCHEMA)
     )
