@@ -92,7 +92,21 @@ def deploy_serverless_job(
             job_parameters={"ref_date": run_ref_date, "catalog": cfg.databricks_catalog},
         )
         logger.info("Waiting for run_id=%s to complete...", run.run_id)
-        final_run = run.result()
+        try:
+            final_run = run.result()
+        except Exception:
+            failed = client.jobs.get_run(run.run_id)
+            for task in failed.tasks or []:
+                if task.state and str(task.state.result_state).endswith("FAILED") and task.run_id:
+                    out = client.jobs.get_run_output(task.run_id)
+                    logger.error(
+                        "Failed task '%s' (run_id=%s): %s\n%s",
+                        task.task_key,
+                        task.run_id,
+                        out.error,
+                        out.error_trace or out.logs or "",
+                    )
+            raise
         logger.info(
             "Run %s finished with state: %s",
             final_run.run_id,

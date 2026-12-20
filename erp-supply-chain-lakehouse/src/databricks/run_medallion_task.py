@@ -5,6 +5,11 @@ Adds the project folder (`erp-supply-chain-lakehouse/`) to `sys.path`, sets
 `EXECUTION_MODE=databricks` and Unity Catalog coordinates via environment
 variables, and delegates to the exact same PySpark job modules used locally.
 
+Note: Databricks Serverless executes `spark_python_task` inside an IPython kernel
+via `exec(compile(code, filename, "exec"))`, where `__file__` is NOT defined in
+globals. `_detect_project_root()` resolves the repo path from the compiled code
+object (`co_filename`), `sys.argv[0]`, or `cwd`.
+
 Zero third-party dependencies beyond Python stdlib and native Databricks PySpark.
 
 Usage (inside Databricks Serverless Job):
@@ -19,8 +24,31 @@ import sys
 from datetime import date
 from pathlib import Path
 
-# Ensure `erp-supply-chain-lakehouse/` is importable as root even in a monorepo Git checkout
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+def _detect_project_root() -> Path:
+    """Resolve `erp-supply-chain-lakehouse/` safely even when `__file__` is absent."""
+    candidates: list[Path] = []
+    if "__file__" in globals():
+        candidates.append(Path(globals()["__file__"]).resolve())
+    code_file = sys._getframe().f_code.co_filename
+    if code_file and not code_file.startswith("<"):
+        candidates.append(Path(code_file).resolve())
+    if sys.argv and sys.argv[0]:
+        candidates.append(Path(sys.argv[0]).resolve())
+    candidates.append(Path.cwd().resolve())
+
+    for cand in candidates:
+        for parent in (cand, *cand.parents):
+            if (parent / "src" / "config" / "settings.py").is_file():
+                return parent
+            sub = parent / "erp-supply-chain-lakehouse"
+            if (sub / "src" / "config" / "settings.py").is_file():
+                return sub
+
+    return Path.cwd().resolve()
+
+
+PROJECT_ROOT = _detect_project_root()
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -79,4 +107,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    exit_code = main()
+    if exit_code != 0:
+        raise SystemExit(exit_code)
