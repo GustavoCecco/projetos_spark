@@ -1,0 +1,72 @@
+name: ERP Supply Chain Lakehouse CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "erp-supply-chain-lakehouse/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "erp-supply-chain-lakehouse/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: erp-supply-chain-lakehouse
+
+jobs:
+  lint-and-test:
+    name: Lint, Serverless Guardrail & PySpark Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "erp-supply-chain-lakehouse/pyproject.toml"
+
+      - name: Set up Java 17 (for local PySpark + Delta Lake tests)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install project and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff lint & format check
+        run: |
+          ruff check src tests airflow
+          ruff format --check src tests airflow
+
+      - name: Verify Databricks Serverless / Spark Connect compatibility (no RDD APIs)
+        run: |
+          python -c "
+          import ast, pathlib, sys
+          bad = []
+          for p in pathlib.Path('src/jobs').rglob('*.py'):
+              tree = ast.parse(p.read_text(encoding='utf-8'), filename=str(p))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Attribute) and node.attr in {'rdd', 'sparkContext'}:
+                      bad.append(f'{p}:{node.lineno}: .{node.attr}')
+          if bad:
+              print('Forbidden RDD/sparkContext usage found:\n' + '\n'.join(bad))
+              sys.exit(1)
+          print('Serverless guardrail passed: zero RDD/sparkContext calls in src/jobs/')
+          "
+
+      - name: Syntax check Airflow DAG
+        run: python -m py_compile airflow/dags/erp_supply_chain_lakehouse_dag.py
+
+      - name: Run PySpark + Delta Lake test suite (pytest + chispa)
+        run: pytest -v

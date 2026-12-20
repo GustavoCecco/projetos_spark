@@ -39,7 +39,9 @@ RUN pip install --no-cache-dir \
 RUN pip install --no-cache-dir \
       "apache-airflow==${AIRFLOW_VERSION}" \
       "pyspark==${PYSPARK_VERSION}" \
-      "delta-spark==${DELTA_VERSION}"
+      "delta-spark==${DELTA_VERSION}" \
+      "pytest>=8.0" \
+      "chispa>=0.10"
 
 # Project code is bind-mounted at /opt/airflow/project (see docker-compose.yml)
 ENV PYTHONPATH=/opt/airflow/project \

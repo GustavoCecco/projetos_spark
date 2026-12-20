@@ -11,6 +11,7 @@ REF_DATE       ?= 2025-01-01
 
 .DEFAULT_GOAL := help
 .PHONY: help env install inspect inspect-strict replay replay-chaos extract upload \
+        bronze silver gold medallion \
         lint format test build up down reset restart ps logs psql erp-tables clean
 
 help: ## Show available targets
@@ -45,6 +46,18 @@ extract: ## Extract ERP watermarks + WMS drops to Landing Parquet
 
 upload: ## Upload Landing Parquet for REF_DATE to Databricks UC Volume
 	$(PYTHON) -m src.ingestion.upload_to_databricks --ref-date $(REF_DATE)
+
+# ---------------------------------------------------------------- medallion jobs (Phase 3 - inside Airflow container)
+bronze: ## Run Bronze ingestion for REF_DATE inside airflow-scheduler
+	$(COMPOSE) exec -T airflow-scheduler python -m src.jobs.bronze_ingestion --ref-date $(REF_DATE)
+
+silver: ## Run Silver transform (DQ + Quarantine + SCD2) for REF_DATE
+	$(COMPOSE) exec -T airflow-scheduler python -m src.jobs.silver_transform --ref-date $(REF_DATE)
+
+gold: ## Build Gold Star Schema + Business Marts
+	$(COMPOSE) exec -T airflow-scheduler python -m src.jobs.gold_modeling --ref-date $(REF_DATE)
+
+medallion: bronze silver gold ## Run Bronze -> Silver -> Gold for REF_DATE
 
 # ---------------------------------------------------------------- quality
 lint: ## Ruff lint + format check

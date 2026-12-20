@@ -8,7 +8,7 @@ Projeto de portfólio de **Engenharia de Dados** que simula, dia a dia, a opera�
 | `databricks` | Airflow local envia os lotes diários para um **Unity Catalog Volume** e dispara **Jobs Serverless** no Databricks Free Edition | Demonstração "cloud" com tabelas UC e dashboard Databricks SQL |
 
 > [!NOTE]
-> **Status atual: Phase 2 concluída** (fundação + inspeção + replay diário do ERP + extração incremental para Landing Parquet + upload para UC Volume). As fases seguintes estão descritas em [SPEC.MD](SPEC.MD#7-phased-implementation-plan-execute-one-phase-at-a-time).
+> **Status atual: Phase 4 concluída** (fundação + inspeção + replay diário + Landing Parquet + Medallion PySpark/Delta + suíte `pytest`/`chispa` + CI GitHub Actions + DAG Apache Airflow com 5 TaskGroups). A última fase (Phase 5 — Databricks Job Serverless + Dashboard SQL) está descrita em [SPEC.MD](SPEC.MD#7-phased-implementation-plan-execute-one-phase-at-a-time).
 
 ---
 
@@ -88,9 +88,9 @@ Todas as decisões estão registradas no [Decision Log do SPEC](SPEC.MD#8-decisi
 |---|---|---|
 | 1 | Fundação (pyproject, Docker Compose, Makefile, `.env`) + inspeção dos CSVs + DDL do ERP | ✅ Concluída |
 | 2 | Replay diário do ERP (com caos), extração para landing, upload para UC Volume | ✅ Concluída |
-| 3 | Bronze/Silver/Gold em PySpark + motor de DQ + SCD2 (local) | ⏳ Próxima |
-| 4 | Testes (pytest/chispa), CI GitHub Actions, DAG Airflow completa | ⏳ |
-| 5 | Integração Databricks (Job Serverless, dashboard) + documentação final | ⏳ |
+| 3 | Bronze/Silver/Gold em PySpark + motor de DQ + SCD2 (local) | ✅ Concluída |
+| 4 | Testes (pytest/chispa), CI GitHub Actions, DAG Airflow completa | ✅ Concluída |
+| 5 | Integração Databricks (Job Serverless, dashboard) + documentação final | ⏳ Próxima |
 
 ## 6. Estrutura do repositório
 
@@ -104,7 +104,13 @@ erp-supply-chain-lakehouse/
 ├── docker/
 │   ├── docker-compose.yml          # erp-postgres, airflow-postgres, airflow-*
 │   └── Dockerfile.airflow          # Airflow + Java 17 + PySpark + Delta
-├── airflow/dags/                   # DAG (Phase 4)
+├── airflow/dags/
+│   └── erp_supply_chain_lakehouse_dag.py  # ✅ DAG com 5 TaskGroups (dual-mode)
+├── tests/
+│   ├── conftest.py                        # ✅ Fixture PySpark + Delta Lake local
+│   ├── test_dq_rules.py                   # ✅ Testes do motor DQ, quarentena e D2
+│   ├── test_silver_scd2.py                # ✅ Testes de dedup, PII hash e SCD2 Merge
+│   └── test_gold_marts.py                 # ✅ Testes de fatos point-in-time e marts
 ├── data/
 │   └── raw_kaggle/                 # CSVs do Kaggle (gitignored)
 ├── docs/
@@ -120,6 +126,15 @@ erp-supply-chain-lakehouse/
     ├── ingestion/
     │   ├── extract_to_landing.py     # ✅ Extração incremental por watermark -> Parquet
     │   └── upload_to_databricks.py   # ✅ Upload de Parquet para UC Volume
+    ├── jobs/
+    │   ├── common/
+    │   │   ├── spark_session.py      # ✅ SparkSession dual-mode (Local Delta vs Databricks)
+    │   │   ├── io_utils.py           # ✅ Read/Write/Merge Delta unificado (sem RDD)
+    │   │   └── dq_rules.py           # ✅ Motor declarativo de DQ + Quarentena
+    │   ├── bronze_ingestion.py       # ✅ Landing -> Bronze Delta (replaceWhere)
+    │   ├── silver_transform.py       # ✅ Dedup, PII hash, DQ Quarentena, SCD2 Merge
+    │   ├── gold_modeling.py          # ✅ Star Schema + 3 Business Marts
+    │   └── dq_audit_summary.py       # ✅ Auditoria diária de DQ para o Airflow
     └── databricks/
         ├── setup_unity_catalog.sql   # ✅ Catalog, schemas e Volume
         └── check_connection.py       # ✅ Smoke test da conta Databricks
@@ -222,6 +237,37 @@ O que validar após rodar:
 - **Parquets particionados localmente:** `data/lakehouse/landing/<source>/<entity>/ref_date=YYYY-MM-DD/data.parquet` (`erp`, `wms` e `reference`).
 - **Correção do `WEATHER_CLEAN.csv`:** o log exibe o aviso da Decisão D2 confirmando o descarte dinâmico das 267 linhas corrompidas.
 - **No Databricks:** os mesmos 13 Parquets aparecem em `/Volumes/<catalog>/landing/raw_files/<source>/<entity>/ref_date=YYYY-MM-DD/`.
+
+### 7.4 Executar as camadas Medallion em PySpark + Delta Lake (Phase 3)
+
+Os jobs PySpark rodam diretamente dentro do container `airflow-scheduler` (que já inclui Java 17, PySpark 3.5.3 e Delta Lake 3.2.1):
+
+```powershell
+# Bronze -> Silver (DQ + Quarentena + SCD2) -> Gold (Star Schema + Marts)
+docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.bronze_ingestion --ref-date 2025-01-03
+docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.silver_transform --ref-date 2025-01-03
+docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.gold_modeling --ref-date 2025-01-03
+```
+
+As tabelas Delta são gravadas em `data/lakehouse/bronze/`, `data/lakehouse/silver/` e `data/lakehouse/gold/`.
+
+### 7.5 Executar testes automatizados e a DAG no Airflow (Phase 4)
+
+**1. Rodar a suíte `pytest` + `chispa` (dentro do container Docker):**
+
+```powershell
+docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler pytest /opt/airflow/project/tests -v
+```
+
+*(Na raiz do monorepo, o GitHub Actions em `.github/workflows/ci.yml` executa automaticamente `ruff`, verificação de compatibilidade Serverless e `pytest -v` a cada push/PR.)*
+
+**2. Disparar a DAG completa na UI do Airflow:**
+1. Abra **http://localhost:8080** (`airflow` / `airflow`).
+2. Localize a DAG **`erp_supply_chain_lakehouse`** e ative o botão de *Unpause* (à esquerda).
+3. Clique no botão **▶ (Trigger DAG) → Trigger DAG w/ config** e preencha:
+   - `ref_date_override`: `2025-01-06` *(qualquer dia de 2025; deixe vazio em backfills agendados para usar `{{ ds }}`)*
+   - `inject_anomalies`: `true` *(opcional, para ver Quarentena + SCD2 atuando na própria execução da DAG)*
+4. Abra a aba **Graph** para acompanhar os 5 TaskGroups (`tg_replay_and_extract` → `tg_bronze_layer` → `tg_silver_layer` → `tg_gold_layer` → `tg_dq_audit_summary`) ficando verdes.
 
 ---
 
@@ -331,6 +377,9 @@ O `make` é só um **atalho de comandos**: `make up` executa o longo `docker com
 | `make replay-chaos REF_DATE=2025-01-04` | `python -m src.replay.load_daily_erp --ref-date 2025-01-04 --inject-anomalies` |
 | `make extract REF_DATE=2025-01-03` | `python -m src.ingestion.extract_to_landing --ref-date 2025-01-03` |
 | `make upload REF_DATE=2025-01-03` | `python -m src.ingestion.upload_to_databricks --ref-date 2025-01-03` |
+| `make bronze REF_DATE=2025-01-03` | `docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.bronze_ingestion --ref-date 2025-01-03` |
+| `make silver REF_DATE=2025-01-03` | `docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.silver_transform --ref-date 2025-01-03` |
+| `make gold REF_DATE=2025-01-03` | `docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.gold_modeling --ref-date 2025-01-03` |
 | `make lint` | `ruff check src tests airflow; ruff format --check src tests airflow` |
 | `make test` | `python -m pytest` |
 | `make up` | `docker compose -f docker/docker-compose.yml --env-file .env up -d` |
