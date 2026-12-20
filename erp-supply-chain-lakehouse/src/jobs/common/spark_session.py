@@ -31,7 +31,7 @@ def get_spark_session(
 
     if cfg.execution_mode == "databricks":
         logger.info("Attaching to Databricks Serverless SparkSession (%s).", app_name)
-        spark = SparkSession.builder.appName(app_name).getOrCreate()
+        spark = SparkSession.builder.getOrCreate()
         spark.conf.set("spark.sql.session.timeZone", "UTC")
         return spark
 

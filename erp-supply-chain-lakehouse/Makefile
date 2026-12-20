@@ -11,7 +11,7 @@ REF_DATE       ?= 2025-01-01
 
 .DEFAULT_GOAL := help
 .PHONY: help env install inspect inspect-strict replay replay-chaos extract upload \
-        bronze silver gold medallion \
+        bronze silver gold medallion deploy-job \
         lint format test build up down reset restart ps logs psql erp-tables clean
 
 help: ## Show available targets
@@ -58,6 +58,10 @@ gold: ## Build Gold Star Schema + Business Marts
 	$(COMPOSE) exec -T airflow-scheduler python -m src.jobs.gold_modeling --ref-date $(REF_DATE)
 
 medallion: bronze silver gold ## Run Bronze -> Silver -> Gold for REF_DATE
+
+# ---------------------------------------------------------------- databricks (Phase 5)
+deploy-job: ## Create/update the Serverless Job in Databricks from job_definition.json
+	$(PYTHON) -m src.databricks.deploy_job
 
 # ---------------------------------------------------------------- quality
 lint: ## Ruff lint + format check

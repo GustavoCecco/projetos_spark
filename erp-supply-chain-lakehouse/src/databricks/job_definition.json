@@ -1,0 +1,137 @@
+{
+  "name": "erp-supply-chain-lakehouse-medallion",
+  "description": "Serverless Medallion Pipeline (Bronze -> Silver DQ/SCD2 -> Gold Star Schema & Marts -> DQ Audit)",
+  "max_concurrent_runs": 1,
+  "git_source": {
+    "git_url": "https://github.com/GustavoCecco/projetos_spark.git",
+    "git_provider": "gitHub",
+    "git_branch": "main"
+  },
+  "parameters": [
+    {
+      "name": "ref_date",
+      "default": "2025-01-03"
+    },
+    {
+      "name": "catalog",
+      "default": "erp_lakehouse"
+    },
+    {
+      "name": "landing_schema",
+      "default": "landing"
+    },
+    {
+      "name": "volume",
+      "default": "raw_files"
+    }
+  ],
+  "environments": [
+    {
+      "environment_key": "serverless_medallion",
+      "spec": {
+        "client": "2"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "bronze_ingestion",
+      "description": "Ingest daily Landing Parquet from UC Volume into Bronze Delta tables (replaceWhere)",
+      "environment_key": "serverless_medallion",
+      "spark_python_task": {
+        "python_file": "erp-supply-chain-lakehouse/src/databricks/run_medallion_task.py",
+        "source": "GIT",
+        "parameters": [
+          "--layer",
+          "bronze",
+          "--ref-date",
+          "{{job.parameters.ref_date}}",
+          "--catalog",
+          "{{job.parameters.catalog}}",
+          "--landing-schema",
+          "{{job.parameters.landing_schema}}",
+          "--volume",
+          "{{job.parameters.volume}}"
+        ]
+      }
+    },
+    {
+      "task_key": "silver_transform",
+      "description": "Standardize, deduplicate, mask PII, enforce DQ quarantine, and merge SCD Type 2",
+      "depends_on": [
+        {
+          "task_key": "bronze_ingestion"
+        }
+      ],
+      "environment_key": "serverless_medallion",
+      "spark_python_task": {
+        "python_file": "erp-supply-chain-lakehouse/src/databricks/run_medallion_task.py",
+        "source": "GIT",
+        "parameters": [
+          "--layer",
+          "silver",
+          "--ref-date",
+          "{{job.parameters.ref_date}}",
+          "--catalog",
+          "{{job.parameters.catalog}}",
+          "--landing-schema",
+          "{{job.parameters.landing_schema}}",
+          "--volume",
+          "{{job.parameters.volume}}"
+        ]
+      }
+    },
+    {
+      "task_key": "gold_modeling",
+      "description": "Build Gold dimensional star schema (point-in-time SCD2 + ABC) and 3 business marts",
+      "depends_on": [
+        {
+          "task_key": "silver_transform"
+        }
+      ],
+      "environment_key": "serverless_medallion",
+      "spark_python_task": {
+        "python_file": "erp-supply-chain-lakehouse/src/databricks/run_medallion_task.py",
+        "source": "GIT",
+        "parameters": [
+          "--layer",
+          "gold",
+          "--ref-date",
+          "{{job.parameters.ref_date}}",
+          "--catalog",
+          "{{job.parameters.catalog}}",
+          "--landing-schema",
+          "{{job.parameters.landing_schema}}",
+          "--volume",
+          "{{job.parameters.volume}}"
+        ]
+      }
+    },
+    {
+      "task_key": "dq_audit_summary",
+      "description": "Log daily DQ observability metrics from Gold mart and fail if threshold breached",
+      "depends_on": [
+        {
+          "task_key": "gold_modeling"
+        }
+      ],
+      "environment_key": "serverless_medallion",
+      "spark_python_task": {
+        "python_file": "erp-supply-chain-lakehouse/src/databricks/run_medallion_task.py",
+        "source": "GIT",
+        "parameters": [
+          "--layer",
+          "dq_audit",
+          "--ref-date",
+          "{{job.parameters.ref_date}}",
+          "--catalog",
+          "{{job.parameters.catalog}}",
+          "--landing-schema",
+          "{{job.parameters.landing_schema}}",
+          "--volume",
+          "{{job.parameters.volume}}"
+        ]
+      }
+    }
+  ]
+}

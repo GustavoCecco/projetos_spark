@@ -14,7 +14,10 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import quote_plus
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover - optional inside Databricks Serverless
+    load_dotenv = None
 
 DEFAULT_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -110,7 +113,8 @@ class Settings:
 def get_settings() -> Settings:
     """Load and cache runtime settings from environment + `.env`."""
     project_root = Path(os.getenv("PROJECT_ROOT", str(DEFAULT_PROJECT_ROOT))).resolve()
-    load_dotenv(project_root / ".env", override=False)
+    if load_dotenv is not None:
+        load_dotenv(project_root / ".env", override=False)
 
     mode = os.getenv("EXECUTION_MODE", "local").strip().lower()
     if mode not in ("local", "databricks"):

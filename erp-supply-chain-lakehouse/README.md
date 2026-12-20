@@ -8,7 +8,7 @@ Projeto de portfólio de **Engenharia de Dados** que simula, dia a dia, a opera�
 | `databricks` | Airflow local envia os lotes diários para um **Unity Catalog Volume** e dispara **Jobs Serverless** no Databricks Free Edition | Demonstração "cloud" com tabelas UC e dashboard Databricks SQL |
 
 > [!NOTE]
-> **Status atual: Phase 4 concluída** (fundação + inspeção + replay diário + Landing Parquet + Medallion PySpark/Delta + suíte `pytest`/`chispa` + CI GitHub Actions + DAG Apache Airflow com 5 TaskGroups). A última fase (Phase 5 — Databricks Job Serverless + Dashboard SQL) está descrita em [SPEC.MD](SPEC.MD#7-phased-implementation-plan-execute-one-phase-at-a-time).
+> **Status atual: Projeto completo (Phases 1–5 concluídas)** — pipeline end-to-end em modo `local` (Docker + Airflow + PySpark/Delta + CI) e modo `databricks` (Unity Catalog Volumes, Serverless Workflow Job e Dashboard Databricks SQL). Especificação completa em [SPEC.MD](SPEC.MD).
 
 ---
 
@@ -90,7 +90,7 @@ Todas as decisões estão registradas no [Decision Log do SPEC](SPEC.MD#8-decisi
 | 2 | Replay diário do ERP (com caos), extração para landing, upload para UC Volume | ✅ Concluída |
 | 3 | Bronze/Silver/Gold em PySpark + motor de DQ + SCD2 (local) | ✅ Concluída |
 | 4 | Testes (pytest/chispa), CI GitHub Actions, DAG Airflow completa | ✅ Concluída |
-| 5 | Integração Databricks (Job Serverless, dashboard) + documentação final | ⏳ Próxima |
+| 5 | Integração Databricks (Job Serverless, dashboard) + documentação final | ✅ Concluída |
 
 ## 6. Estrutura do repositório
 
@@ -100,7 +100,7 @@ erp-supply-chain-lakehouse/
 ├── README.md
 ├── pyproject.toml                  # Dependências + config ruff/pytest
 ├── .env.example                    # Template de variáveis (copiar para .env)
-├── Makefile                        # Atalhos (opcional, ver seção 10)
+├── Makefile                        # Atalhos (opcional, ver seção 11)
 ├── docker/
 │   ├── docker-compose.yml          # erp-postgres, airflow-postgres, airflow-*
 │   └── Dockerfile.airflow          # Airflow + Java 17 + PySpark + Delta
@@ -137,14 +137,18 @@ erp-supply-chain-lakehouse/
     │   └── dq_audit_summary.py       # ✅ Auditoria diária de DQ para o Airflow
     └── databricks/
         ├── setup_unity_catalog.sql   # ✅ Catalog, schemas e Volume
-        └── check_connection.py       # ✅ Smoke test da conta Databricks
+        ├── check_connection.py       # ✅ Smoke test da conta Databricks
+        ├── run_medallion_task.py     # ✅ Entrypoint Serverless zero-deps (Git source)
+        ├── job_definition.json       # ✅ Spec do Serverless Workflow (4 tasks)
+        ├── deploy_job.py             # ✅ Deploy idempotente do Job via SDK
+        └── dashboard_queries.sql     # ✅ 7 queries prontas para o AI/BI Dashboard
 ```
 
 ---
 
 ## 7. Como executar (modo local)
 
-Os comandos abaixo são para **PowerShell no Windows**, a partir da raiz do projeto. O equivalente com `make` está na [seção 10](#10-sobre-o-makefile).
+Os comandos abaixo são para **PowerShell no Windows**, a partir da raiz do projeto. O equivalente com `make` está na [seção 11](#11-sobre-o-makefile).
 
 ### 7.1 Pré-requisitos
 
@@ -343,13 +347,43 @@ Confira antes do push que `git status` **não** lista `.env` nem `data/raw_kaggl
 |---|---|
 | Somente compute serverless (Spark Connect) | Proibido RDD/`sparkContext`; somente DataFrame API e Spark SQL |
 | Cota diária de uso justo | Backfills grandes devem rodar no modo `local`; no Databricks, poucos dias por vez |
-| Máx. 5 tasks de job simultâneas | Job com Bronze → Silver → Gold sequenciais |
+| Máx. 5 tasks de job simultâneas | Job com Bronze → Silver → Gold → DQ Audit sequenciais |
 | 1 SQL Warehouse 2X-Small | Marts Gold pré-agregados para o dashboard ser leve |
-| Internet de saída restrita | Nada de baixar pacotes/JARs em runtime; Delta já é nativo |
+| Internet de saída restrita | Entrypoint `run_medallion_task.py` com zero dependências externas (apenas stdlib + PySpark/Delta nativos) |
+
+### Passo 7: Implantar e executar o Job Serverless + Dashboard SQL (Phase 5)
+
+1. **Garanta que o código mais recente está no GitHub (`main`)**, pois o Job Serverless lê `run_medallion_task.py` direto do repositório via `git_source`.
+2. **Implante (crie ou atualize) o Job Serverless via SDK** e salve o `DATABRICKS_JOB_ID` impresso no seu `.env`:
+   ```powershell
+   python -m src.databricks.deploy_job
+   ```
+3. **Dispare o pipeline no Databricks Serverless** (em ordem cronológica para popular `bronze`, `silver` e `gold`, incluindo histórico SCD2 e quarentena):
+   ```powershell
+   python -m src.databricks.deploy_job --run-ref-date 2025-01-03
+   python -m src.databricks.deploy_job --run-ref-date 2025-01-04
+   python -m src.databricks.deploy_job --run-ref-date 2025-01-05
+   ```
+   *(Para orquestrar tudo automaticamente pelo Airflow em nuvem, altere `EXECUTION_MODE=databricks` e `DATABRICKS_JOB_ID=<id>` no `.env`, reinicie os containers com `docker compose ... up -d` e dispare a DAG `erp_supply_chain_lakehouse`.)*
+4. **Crie o Databricks AI/BI Dashboard:**
+   - No Databricks, abra **Dashboards → Create dashboard** (conectado ao **Serverless Starter Warehouse**).
+   - Adicione os 7 datasets/widgets usando as queries prontas de [`src/databricks/dashboard_queries.sql`](src/databricks/dashboard_queries.sql) (KPIs executivos, OTIF/Lead Time P95 por fornecedor, impacto de sobretaxas por clima/eventos, risco de estoque por classe ABC, tendência de margem, observabilidade de DQ e histórico SCD2).
 
 ---
 
-## 9. Evidências de execução (Screenshots)
+## 9. Decisões de Arquitetura & Trade-offs
+
+| Decisão | Alternativa descartada | Por que escolhemos assim |
+|---|---|---|
+| **Dual-Mode (`local` \| `databricks`) no mesmo código** | Notebooks separados para Databricks | Elimina código duplicado; a mesma transformação validada por `pytest` + `chispa` no CI roda em produção no Databricks Serverless. |
+| **100% DataFrame API / Spark SQL (guardrail AST no CI)** | UDFs Python / `.rdd` / `sparkContext` | Garante compatibilidade nativa com Spark Connect / Databricks Serverless e execução vetorizada no Catalyst/Photon. |
+| **Padrão Quarentena + Circuit Breaker (`10%`)** | Descartar silenciosamente ou quebrar no 1º registro inválido | Falhas pontuais (~2%) vão para `silver_quarantine` com `failed_rules` + `raw_payload_json` sem parar o negócio; falhas sistêmicas (`>10%`) disparam `DataQualityThresholdExceeded` após gravar a auditoria. |
+| **SCD Type 2 via `MERGE INTO` atômico + SK SHA-256** | `monotonically_increasing_id()` + overwrite | Chave substituta determinística (`sha2(natural_key \| effective_from)`) garante idempotência total em re-execuções e backfills sem gerar versões duplicadas. |
+| **Inspeção prévia dos CSVs (Decisões D1–D6)** | Assumir o schema da documentação do Kaggle | Detectou `WEATHER_CLEAN.csv` corrompido (linha 3287), ausência de coluna de sobretaxa (derivada como `unit_cost - base_cost`) e backlog em 2024-12-17 antes de escrever qualquer DDL. |
+
+---
+
+## 10. Evidências de execução (Screenshots)
 
 ### Phase 2 — Ingestão incremental por watermark e upload para o Unity Catalog Volume
 
@@ -363,9 +397,21 @@ Catálogo `erp_lakehouse` com os schemas `landing`, `bronze`, `silver` e `gold`,
 
 ![Databricks Unity Catalog Volume com arquivos Parquet particionados](docs/images/phase2_databricks_uc_volume.png)
 
+### Phase 4 — Orquestração no Apache Airflow e CI/CD no GitHub Actions
+
+**3. Apache Airflow — Graph View com os 5 TaskGroups em execução:**  
+DAG `erp_supply_chain_lakehouse` executada com sucesso de ponta a ponta (`tg_replay_and_extract` → `tg_bronze_layer` → `tg_silver_layer` → `tg_gold_layer` → `tg_dq_audit_summary`).
+
+![Apache Airflow Graph View com 5 TaskGroups](docs/images/phase4_airflow_dag_graph.png)
+
+**4. GitHub Actions CI — Lint, Serverless Guardrail e Testes PySpark/Delta:**  
+Execução automatizada em nuvem validando `ruff`, compatibilidade Spark Connect/Serverless (zero RDDs), sintaxe da DAG e toda a suíte `pytest` + `chispa`.
+
+![GitHub Actions CI passando todos os steps](docs/images/phase4_github_actions_ci.png)
+
 ---
 
-## 10. Sobre o Makefile
+## 11. Sobre o Makefile
 
 O `make` é só um **atalho de comandos**: `make up` executa o longo `docker compose -f docker/docker-compose.yml --env-file .env up -d`, `make inspect` roda a inspeção etc. **Ele não é obrigatório.** Todo alvo tem um comando equivalente, mostrado neste README. No CI (GitHub Actions, Linux) ele já vem instalado.
 
@@ -380,6 +426,7 @@ O `make` é só um **atalho de comandos**: `make up` executa o longo `docker com
 | `make bronze REF_DATE=2025-01-03` | `docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.bronze_ingestion --ref-date 2025-01-03` |
 | `make silver REF_DATE=2025-01-03` | `docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.silver_transform --ref-date 2025-01-03` |
 | `make gold REF_DATE=2025-01-03` | `docker compose -f docker/docker-compose.yml --env-file .env exec -T airflow-scheduler python -m src.jobs.gold_modeling --ref-date 2025-01-03` |
+| `make deploy-job` | `python -m src.databricks.deploy_job` |
 | `make lint` | `ruff check src tests airflow; ruff format --check src tests airflow` |
 | `make test` | `python -m pytest` |
 | `make up` | `docker compose -f docker/docker-compose.yml --env-file .env up -d` |
@@ -388,7 +435,7 @@ O `make` é só um **atalho de comandos**: `make up` executa o longo `docker com
 
 Se quiser usá-lo no Windows: abra o **Git Bash** (vem com o Git) ou o WSL e instale o GNU Make (`winget install ezwinports.make`). Os alvos usam sintaxe de shell POSIX, por isso não funcionam no PowerShell puro.
 
-## 11. Solução de problemas
+## 12. Solução de problemas
 
 | Sintoma | Causa / solução |
 |---|---|
