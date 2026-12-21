@@ -409,6 +409,23 @@ Execução automatizada em nuvem validando `ruff`, compatibilidade Spark Connect
 
 ![GitHub Actions CI passando todos os steps](docs/images/phase4_github_actions_ci.png)
 
+### Phase 5 — Databricks Serverless Workflow, Unity Catalog Lineage & AI/BI Dashboard
+
+**5. Databricks Serverless Job — Execuções encadeadas (`bronze` → `silver` → `gold` → `dq_audit`):**  
+Workflow Serverless `erp-supply-chain-lakehouse-medallion` lendo direto do GitHub, com 4 execuções consecutivas verdes processando múltiplos dias (29 tabelas upstream → 40 tabelas downstream).
+
+![Databricks Serverless Job com 4 tasks verdes](docs/images/phase5_databricks_serverless_job.png)
+
+**6. Unity Catalog — Tabelas Delta Medallion e Linhagem automática (Lineage):**  
+Schemas `bronze` (13 tabelas), `silver` (15 tabelas, incluindo SCD2 e `silver_quarantine`) e `gold` (12 tabelas) populados no catálogo `erp_lakehouse`, com linhagem fim a fim rastreada automaticamente pelo Unity Catalog.
+
+![Unity Catalog Explorer e Lineage da camada Gold](docs/images/phase5_unity_catalog_lineage.png)
+
+**7. Databricks AI/BI Dashboard — Visão Executiva de Supply Chain & Data Quality:**  
+Dashboard alimentado diretamente pela camada Gold (`mart_supplier_otif_performance`, `mart_inventory_risk_health`, `mart_data_quality_observability`, `fct_sales` e `fct_purchasing`), exibindo OTIF %, receita líquida, custo de sobretaxas por fornecedor/modal, distribuição Pareto por classe ABC e taxa de aprovação de Data Quality.
+
+![Databricks AI/BI SQL Dashboard](docs/images/phase5_databricks_sql_dashboard.png)
+
 ---
 
 ## 11. Sobre o Makefile
