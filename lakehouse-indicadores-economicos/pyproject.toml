@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lakehouse-indicadores-economicos"
+version = "0.1.0"
+description = "Pipeline end-to-end em arquitetura Medalhao (Bronze, Silver, Gold) para indicadores economicos brasileiros e cambio."
+readme = "SPEC.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pyspark>=3.5.0,<4.0.0",
+    "delta-spark>=3.2.0,<4.0.0",
+    "requests>=2.32.0,<3.0.0",
+    "tenacity>=8.5.0,<10.0.0",
+    "databricks-sdk>=0.32.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "ruff>=0.6.0,<1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [
+    ".venv",
+    "venv",
+    ".terraform",
+    "spark-warehouse",
+    "metastore_db",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "T20",  # flake8-print (proibe print em codigo de producao)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
