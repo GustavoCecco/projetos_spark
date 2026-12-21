@@ -49,6 +49,9 @@ select = [
     "SIM",  # flake8-simplify
     "T20",  # flake8-print (proibe print em codigo de producao)
 ]
+ignore = [
+    "N812", # Permite convencao padrao PySpark: from pyspark.sql import functions as F
+]
 
 [tool.ruff.format]
 quote-style = "double"

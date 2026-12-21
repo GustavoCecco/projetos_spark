@@ -51,8 +51,8 @@ flowchart LR
 
 - [x] **Fase 1 — Fundação do Projeto e Ambiente de Desenvolvimento** (`pyproject.toml`, `ruff`, `pytest`, fixture `SparkSession` local e `Makefile`)
 - [x] **Fase 2 — Infraestrutura como Código no Databricks (Terraform)** (schemas `landing`, `bronze`, `silver`, `gold` e Volume gerenciado `raw_files` no Unity Catalog)
-- [ ] **Fase 3 — Ingestão Resiliente e Upload para o Databricks Volume**
-- [ ] **Fase 4 — Transformações PySpark (Bronze → Silver → Gold) + Jobs no Terraform**
+- [x] **Fase 3 — Ingestão Resiliente e Upload para o Databricks Volume** (`bcb_client.py`, `awesomeapi_client.py`, `uploader.py` com retry/backoff, fatiamento > 5 anos, `--dry-run` e 24 testes unitários com mocks)
+- [x] **Fase 4 — Transformações PySpark (Bronze → Silver → Gold) + Jobs no Terraform** (camadas Medalhão puras em PySpark, quarentena de Data Quality, `MERGE INTO`, Star Schema Gold com *forward fill*/MM/spread, Job Serverless multi-task via Terraform e 35 testes verdes)
 - [ ] **Fase 5 — Orquestração com Apache Airflow em Docker**
 - [ ] **Fase 6 — CI/CD, Observabilidade e Documentação Final**
 
@@ -69,16 +69,30 @@ lakehouse-indicadores-economicos/
 ├── docs/
 │   └── images/                 # Evidências visuais das fases
 ├── src/
-│   ├── ingestion/              # Clientes BCB, AwesomeAPI e Uploader (Fase 3)
-│   ├── transformations/        # Lógica PySpark pura Bronze/Silver/Gold/Quality (Fase 4)
-│   └── jobs/                   # Entrypoints Databricks Jobs Serverless (Fase 4)
+│   ├── ingestion/
+│   │   ├── bcb_client.py       # Cliente resiliente BCB SGS (retry + fatiamento 5 anos)
+│   │   ├── awesomeapi_client.py # Cliente resiliente AwesomeAPI (backoff exponencial)
+│   │   └── uploader.py         # Upload idempotente para Volume Unity Catalog + CLI/dry-run
+│   ├── transformations/
+│   │   ├── bronze.py           # Schemas explícitos JSON + metadados técnicos Bronze
+│   │   ├── quality.py          # Motor de regras de qualidade + Dead Letter Table
+│   │   ├── silver.py           # Decimal(18, 6), deduplicação e Delta MERGE INTO
+│   │   └── gold.py             # Star Schema, forward fill, D-1, MM 7d/30d e spread
+│   └── jobs/
+│       ├── run_bronze.py       # Entrypoint Databricks Job Serverless (Bronze)
+│       ├── run_silver.py       # Entrypoint Databricks Job Serverless (Silver + Quarentena)
+│       └── run_gold.py         # Entrypoint Databricks Job Serverless (Gold)
 ├── terraform/
 │   ├── main.tf                 # Provider databricks/databricks
 │   ├── variables.tf            # Parametrização (catalog_name, project_prefix, environment)
 │   ├── unity_catalog.tf        # Schemas Medalhão e Volume raw_files
-│   └── outputs.tf              # Outputs do catálogo, schemas e caminho do Volume
+│   ├── jobs.tf                 # Upload de scripts no Workspace + Job Serverless multi-task
+│   └── outputs.tf              # Outputs do catálogo, schemas, Volume e Job ID/URL
 ├── tests/
 │   ├── conftest.py             # Fixture SparkSession local (UTC, Windows/Linux)
+│   ├── test_ingestion.py       # Testes unitários dos clientes HTTP e Uploader (mocks)
+│   ├── test_silver_transformations.py # Testes PySpark Bronze, Quality e Silver
+│   ├── test_gold_transformations.py   # Testes PySpark Gold (calendário, forward fill, spread)
 │   └── test_spark_smoke.py     # Teste smoke PySpark + DecimalType(18, 6)
 ├── .env.example
 ├── .gitignore
@@ -90,7 +104,7 @@ lakehouse-indicadores-economicos/
 
 ---
 
-## Como Executar Localmente (Fases 1 e 2)
+## Como Executar Localmente (Fases 1 a 4)
 
 ### Pré-requisitos
 - Python `3.11+` e Java `17` (`JAVA_HOME` configurado para o PySpark local)
@@ -140,6 +154,37 @@ terraform -chdir=terraform plan
 terraform -chdir=terraform apply
 ```
 
+### 3. Ingestão das APIs e Upload para o Volume Landing (Fase 3)
+
+Com o `.venv` ativo e as variáveis do `.env` carregadas na sessão:
+
+```powershell
+# Teste local sem enviar ao Databricks (salva em data/landing/...)
+python -m src.ingestion.uploader --days 30 --dry-run
+
+# Extração real dos últimos 30 dias e upload idempotente para o Volume Unity Catalog
+python -m src.ingestion.uploader --days 30
+
+# Exemplo de backfill histórico (fatiamento automático em blocos de até 5 anos no BCB)
+python -m src.ingestion.uploader --start-date 2020-01-01 --end-date 2025-12-31 --sources bcb
+```
+
+### 4. Deploy dos Scripts e Execução do Job Serverless Medalhão (Fase 4)
+
+```powershell
+# Reaplicar o Terraform para publicar os scripts Python no Workspace e criar o Job Serverless
+terraform -chdir=terraform apply
+
+# Obter o ID e URL do Job provisionado (salve o medallion_job_id em DATABRICKS_JOB_ID no .env)
+terraform -chdir=terraform output medallion_job_id
+terraform -chdir=terraform output medallion_job_url
+```
+
+Na UI do Databricks (**Jobs & Pipelines** → `indicadores_economicos_medallion_dev`), execute **Run now with different parameters** informando `catalog` e `execution_date` (ou use o default `{{job.start_time.iso_date}}`). As 9 tabelas Delta serão populadas automaticamente:
+- **Bronze:** `bronze.bcb_sgs_raw`, `bronze.awesomeapi_cotacoes_raw`
+- **Silver:** `silver.indicadores_bcb`, `silver.cotacoes_mercado`, `silver.quarantine_registros`
+- **Gold:** `gold.dim_calendario`, `gold.dim_indicadores`, `gold.fato_indicadores_diarios`, `gold.fato_spread_dolar_diario`
+
 ---
 
 ## Evidências de Execução
@@ -154,4 +199,44 @@ Estrutura provisionada e verificada no **Databricks Catalog Explorer** (`economi
 
 ![Databricks Unity Catalog — Schemas Medalhão](docs/images/fase2_unity_catalog_schemas.png)
 
-> *Evidências das Fases 3 a 6 (ingestão no Volume, jobs Serverless, DAG do Airflow, tabelas Gold e CI verde) serão adicionadas conforme cada fase for concluída.*
+### Fase 3 — Ingestão Resiliente e Upload para o Unity Catalog Volume
+
+Execução local da CLI (`python -m src.ingestion.uploader --days 30`) extraindo as séries do BCB SGS (`1`, `11`, `433`) e os pares da AwesomeAPI (`USD-BRL`, `EUR-BRL`, `BTC-BRL`) com upload idempotente (`overwrite=True`) para o Volume `raw_files`:
+
+![CLI de Ingestão — Logs estruturados e upload para Volume](docs/images/fase3_cli_ingestao.png)
+
+Estrutura de pastas gravadas no Volume `/Volumes/economic_lakehouse/landing/raw_files`:
+
+![Databricks Volume raw_files — Pastas bcb e awesomeapi](docs/images/fase3_volume_raw_files.png)
+
+Particionamento por entidade dentro de `awesomeapi/`:
+
+![Databricks Volume raw_files — Entidades AwesomeAPI](docs/images/fase3_volume_awesomeapi.jpg)
+
+Pré-visualização do `payload.json` bruto preservado fielmente no Volume (note que o primeiro registro contém metadados `code`/`codein`/`name` e os demais trazem apenas os campos numéricos/timestamp, tratados na camada Silver):
+
+![Pré-visualização de payload.json no Volume Landing](docs/images/fase3_payload_json_preview.jpg)
+
+### Fase 4 — Transformações PySpark (Bronze → Silver → Gold) e Job Serverless
+
+Execução completa do Job Serverless multi-task `indicadores_economicos_medallion_dev` (`bronze → silver → gold`, 1m29s, 100% `Succeeded` em compute Serverless):
+
+![Databricks Job Serverless — Execução Bronze -> Silver -> Gold](docs/images/fase4_databricks_job_run.png)
+
+Catálogo `economic_lakehouse` populado no Unity Catalog com todas as 9 tabelas Delta (`bronze`, `silver` incluindo `quarantine_registros`, e `gold`) e tipagem financeira `decimal(18, 6)` verificada em `gold.fato_indicadores_diarios`:
+
+![Unity Catalog — Tabelas Medalhão e Schema Decimal(18, 6)](docs/images/fase4_unity_catalog_medallion.png)
+
+Consulta analítica em `gold.fato_indicadores_diarios` (`BCB_PTAX_USD`) comprovando o *forward fill* nos fins de semana (`is_valor_propagado = true`, `variacao_d1_pct = 0.000000`), média móvel 7d e volatilidade 30d:
+
+![SQL Editor — Gold Fato Indicadores Diários (PTAX)](docs/images/fase4_gold_fato_indicadores.png)
+
+Consulta analítica em `gold.fato_spread_dolar_diario` comparando Dólar PTAX (BCB) vs. Dólar Comercial (AwesomeAPI) com spread absoluto, spread percentual e flags individuais de propagação:
+
+![SQL Editor — Gold Fato Spread Dólar Diário](docs/images/fase4_gold_spread_dolar.png)
+
+Linhagem automática de dados (*Data Lineage*) no Unity Catalog para `gold.fato_spread_dolar_diario` rastreando as tabelas Silver e o Job Serverless provisionado via Terraform:
+
+![Unity Catalog — Data Lineage da camada Gold](docs/images/fase4_unity_catalog_lineage.png)
+
+> *Evidências das Fases 5 e 6 (DAG do Apache Airflow em Docker, reexecução idempotente e CI verde no GitHub Actions) serão adicionadas conforme as próximas fases forem concluídas.*

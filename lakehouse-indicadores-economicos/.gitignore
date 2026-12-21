@@ -23,6 +23,9 @@ spark-warehouse/
 metastore_db/
 derby.log
 
+# Dados locais de execucao dry-run
+data/
+
 # Terraform
 .terraform/
 .terraform.lock.hcl
