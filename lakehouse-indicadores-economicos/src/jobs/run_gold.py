@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
+import time
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 
 def _resolve_project_root() -> Path:
@@ -49,12 +52,15 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def run_gold(spark: SparkSession, catalog: str, execution_date: str) -> dict[str, int]:
+def run_gold(spark: SparkSession, catalog: str, execution_date: str) -> dict[str, Any]:
     """Constroi e atualiza via MERGE INTO as dimensoes e fatos da camada Gold."""
+    started_at = time.monotonic()
     normalized_date = date.fromisoformat(execution_date).isoformat()
 
     silver_bcb = spark.table(f"{catalog}.silver.indicadores_bcb")
     silver_cotacoes = spark.table(f"{catalog}.silver.cotacoes_mercado")
+    silver_bcb_count = silver_bcb.count()
+    silver_cotacoes_count = silver_cotacoes.count()
 
     start_dt, end_dt = resolve_calendar_bounds(silver_bcb, silver_cotacoes)
     logger.info(
@@ -86,7 +92,7 @@ def run_gold(spark: SparkSession, catalog: str, execution_date: str) -> dict[str
         (f"{catalog}.gold.fato_spread_dolar_diario", fato_spread, ("data_referencia",)),
     )
 
-    summary: dict[str, int] = {}
+    upserted_tables: dict[str, int] = {}
     for table_name, df, keys in targets:
         row_count = df.count()
         merge_into_delta_table(
@@ -95,14 +101,24 @@ def run_gold(spark: SparkSession, catalog: str, execution_date: str) -> dict[str
             target_table=table_name,
             key_columns=keys,
         )
-        summary[table_name] = row_count
+        upserted_tables[table_name] = row_count
 
-    logger.info(
-        "Camada Gold finalizada | catalog=%s | execution_date=%s | resumo=%s",
-        catalog,
-        normalized_date,
-        summary,
-    )
+    summary: dict[str, Any] = {
+        "layer": "gold",
+        "catalog": catalog,
+        "execution_date": normalized_date,
+        "duration_seconds": round(time.monotonic() - started_at, 2),
+        "calendar_range": {
+            "start": start_dt.isoformat(),
+            "end": end_dt.isoformat(),
+        },
+        "rows_read": {
+            f"{catalog}.silver.indicadores_bcb": silver_bcb_count,
+            f"{catalog}.silver.cotacoes_mercado": silver_cotacoes_count,
+        },
+        "rows_upserted": upserted_tables,
+    }
+    logger.info("JOB_SUMMARY %s", json.dumps(summary, ensure_ascii=False))
     return summary
 
 

@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
+import time
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 
 def _resolve_project_root() -> Path:
@@ -83,8 +86,9 @@ def _write_quarantine(
     return quarantined_count
 
 
-def run_silver(spark: SparkSession, catalog: str, execution_date: str) -> dict[str, int]:
+def run_silver(spark: SparkSession, catalog: str, execution_date: str) -> dict[str, Any]:
     """Processa a particao do dia da Bronze para a Silver com MERGE INTO e quarentena."""
+    started_at = time.monotonic()
     normalized_date = date.fromisoformat(execution_date).isoformat()
 
     bcb_bronze = spark.table(f"{catalog}.bronze.bcb_sgs_raw").filter(
@@ -102,6 +106,8 @@ def run_silver(spark: SparkSession, catalog: str, execution_date: str) -> dict[s
 
     bcb_valid_count = bcb_silver.count()
     awesome_valid_count = awesome_silver.count()
+    bcb_quarantined_count = bcb_quarantine.count()
+    awesome_quarantined_count = awesome_quarantine.count()
 
     bcb_target = f"{catalog}.silver.indicadores_bcb"
     awesome_target = f"{catalog}.silver.cotacoes_mercado"
@@ -128,19 +134,32 @@ def run_silver(spark: SparkSession, catalog: str, execution_date: str) -> dict[s
         execution_date=normalized_date,
     )
 
-    summary = {
-        "bcb_lidos": bcb_read,
-        "bcb_upsert": bcb_valid_count,
-        "awesomeapi_lidos": awesome_read,
-        "awesomeapi_upsert": awesome_valid_count,
-        "quarentena": quarantined_total,
+    total_read = bcb_read + awesome_read
+    quarantine_rate_pct = round((quarantined_total / total_read) * 100, 4) if total_read else 0.0
+
+    summary: dict[str, Any] = {
+        "layer": "silver",
+        "catalog": catalog,
+        "execution_date": normalized_date,
+        "duration_seconds": round(time.monotonic() - started_at, 2),
+        "rows_read": {
+            "bcb": bcb_read,
+            "awesomeapi": awesome_read,
+            "total": total_read,
+        },
+        "rows_upserted": {
+            bcb_target: bcb_valid_count,
+            awesome_target: awesome_valid_count,
+            "total": bcb_valid_count + awesome_valid_count,
+        },
+        "rows_quarantined": {
+            "bcb": bcb_quarantined_count,
+            "awesomeapi": awesome_quarantined_count,
+            "total": quarantined_total,
+            "rate_pct": quarantine_rate_pct,
+        },
     }
-    logger.info(
-        "Camada Silver finalizada | catalog=%s | execution_date=%s | resumo=%s",
-        catalog,
-        normalized_date,
-        summary,
-    )
+    logger.info("JOB_SUMMARY %s", json.dumps(summary, ensure_ascii=False))
     return summary
 
 

@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
+import time
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 
 def _resolve_project_root() -> Path:
@@ -80,8 +83,9 @@ def _write_partitioned_delta(
     return row_count
 
 
-def run_bronze(spark: SparkSession, catalog: str, execution_date: str) -> dict[str, int]:
+def run_bronze(spark: SparkSession, catalog: str, execution_date: str) -> dict[str, Any]:
     """Le os JSONs da Landing no Volume e persiste as tabelas Delta da camada Bronze."""
+    started_at = time.monotonic()
     normalized_date = date.fromisoformat(execution_date).isoformat()
     volume_root = f"/Volumes/{catalog}/landing/raw_files"
 
@@ -112,16 +116,19 @@ def run_bronze(spark: SparkSession, catalog: str, execution_date: str) -> dict[s
     bcb_rows = _write_partitioned_delta(spark, bcb_bronze, bcb_table, normalized_date)
     awesome_rows = _write_partitioned_delta(spark, awesome_bronze, awesome_table, normalized_date)
 
-    summary = {
-        bcb_table: bcb_rows,
-        awesome_table: awesome_rows,
+    summary: dict[str, Any] = {
+        "layer": "bronze",
+        "catalog": catalog,
+        "execution_date": normalized_date,
+        "duration_seconds": round(time.monotonic() - started_at, 2),
+        "rows_read": bcb_rows + awesome_rows,
+        "rows_written": bcb_rows + awesome_rows,
+        "tables": {
+            bcb_table: bcb_rows,
+            awesome_table: awesome_rows,
+        },
     }
-    logger.info(
-        "Camada Bronze finalizada | catalog=%s | execution_date=%s | resumo=%s",
-        catalog,
-        normalized_date,
-        summary,
-    )
+    logger.info("JOB_SUMMARY %s", json.dumps(summary, ensure_ascii=False))
     return summary
 
 
