@@ -1,0 +1,12 @@
+# Datasets locais grandes (não versionados no GitHub)
+datasets/
+*.7z
+
+# Saídas e artefatos locais do Spark / Jupyter
+.ipynb_checkpoints/
+_*
+spark-warehouse/*
+metastore_db/*
+derby.log
+data/
+/mnt
