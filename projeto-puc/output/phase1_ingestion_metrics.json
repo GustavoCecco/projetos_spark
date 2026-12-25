@@ -1,0 +1,62 @@
+{
+  "engine": "sqlite",
+  "tables": {
+    "AIR_AIRLINES": {
+      "rows": 113,
+      "jdbc_partitions": 1,
+      "partition_column": null,
+      "parquet_kb": 3.87,
+      "elapsed_sec": 4.62
+    },
+    "AIR_AIRPLANE_TYPES": {
+      "rows": 342,
+      "jdbc_partitions": 1,
+      "partition_column": null,
+      "parquet_kb": 5.73,
+      "elapsed_sec": 0.43
+    },
+    "AIR_AIRPLANES": {
+      "rows": 5583,
+      "jdbc_partitions": 1,
+      "partition_column": null,
+      "parquet_kb": 29.6,
+      "elapsed_sec": 0.5
+    },
+    "AIR_AIRPORTS": {
+      "rows": 9854,
+      "jdbc_partitions": 1,
+      "partition_column": null,
+      "parquet_kb": 211.95,
+      "elapsed_sec": 0.64
+    },
+    "AIR_AIRPORTS_GEO": {
+      "rows": 9854,
+      "jdbc_partitions": 1,
+      "partition_column": null,
+      "parquet_kb": 350.96,
+      "elapsed_sec": 0.68
+    },
+    "AIR_FLIGHTS_SCHEDULES": {
+      "rows": 1424,
+      "jdbc_partitions": 1,
+      "partition_column": null,
+      "parquet_kb": 27.29,
+      "elapsed_sec": 0.67
+    },
+    "AIR_FLIGHTS": {
+      "rows": 79634,
+      "jdbc_partitions": 4,
+      "partition_column": "FLIGHT_ID",
+      "parquet_kb": 1980.79,
+      "elapsed_sec": 1.17
+    },
+    "AIR_BOOKINGS": {
+      "rows": 182551,
+      "jdbc_partitions": 8,
+      "partition_column": "BOOKING_ID",
+      "parquet_kb": 2562.59,
+      "elapsed_sec": 0.81
+    }
+  },
+  "audit_flights_bookings_overlap": 0
+}

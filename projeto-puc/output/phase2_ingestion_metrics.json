@@ -1,0 +1,96 @@
+{
+  "files": {
+    "airports": {
+      "rows": 86395,
+      "corrupt_records": 0,
+      "raw_csv_kb": 12465.65,
+      "parquet_snappy_kb": 5796.94,
+      "compression_ratio_pct": 53.5,
+      "elapsed_sec": 8.55
+    },
+    "runways": {
+      "rows": 49908,
+      "corrupt_records": 0,
+      "raw_csv_kb": 3995.24,
+      "parquet_snappy_kb": 1809.38,
+      "compression_ratio_pct": 54.7,
+      "elapsed_sec": 1.81
+    },
+    "countries": {
+      "rows": 249,
+      "corrupt_records": 0,
+      "raw_csv_kb": 24.01,
+      "parquet_snappy_kb": 5.87,
+      "compression_ratio_pct": 75.5,
+      "elapsed_sec": 0.68
+    }
+  },
+  "profile": {
+    "airports_by_type": [
+      {
+        "type": "small_airport",
+        "count": 42789
+      },
+      {
+        "type": "heliport",
+        "count": 23299
+      },
+      {
+        "type": "closed",
+        "count": 13689
+      },
+      {
+        "type": "medium_airport",
+        "count": 4108
+      },
+      {
+        "type": "seaplane_base",
+        "count": 1274
+      },
+      {
+        "type": "large_airport",
+        "count": 1174
+      },
+      {
+        "type": "balloonport",
+        "count": 62
+      }
+    ],
+    "runways_by_surface": [
+      {
+        "surface_category": "PAVED_ASPHALT",
+        "count": 15868
+      },
+      {
+        "surface_category": "UNPAVED_GRASS_TURF",
+        "count": 15673
+      },
+      {
+        "surface_category": "PAVED_CONCRETE",
+        "count": 7482
+      },
+      {
+        "surface_category": "OTHER_UNKNOWN",
+        "count": 6372
+      },
+      {
+        "surface_category": "UNPAVED_GRAVEL_DIRT",
+        "count": 3494
+      },
+      {
+        "surface_category": "WATER_ICE",
+        "count": 912
+      },
+      {
+        "surface_category": "PAVED_OTHER",
+        "count": 107
+      }
+    ],
+    "null_rates_airports": {
+      "iata_code_non_null": 9053,
+      "icao_code_non_null": 10743,
+      "elevation_ft_non_null": 71417,
+      "scheduled_service_true": 4335
+    }
+  }
+}
